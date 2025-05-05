@@ -1,192 +1,192 @@
 [
   {
-    "titel": "Петр",
+    "titel": "Petrus",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Андрей",
+    "titel": "Andreas",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Иаков Заведеев",
+    "titel": "Jakob Zebedäus",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Иоанн Заведеев",
+    "titel": "Johann Zebedäus",
     "score": 50,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Иаков Алфеев",
+    "titel": "Jakob Alphäus",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Иуда Фаддей",
+    "titel": "Judas Thaddeus",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Иуда Искариот",
+    "titel": "Juds Iskariot",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Фома",
+    "titel": "Thomas",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Филипп",
+    "titel": "Philippus",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Симон Зилот",
+    "titel": "Simon",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Матфей (Левий)",
+    "titel": "Matthäus (Levi)",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Ворфоломей",
+    "titel": "Bartholomeus",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Нафанаил",
+    "titel": "Nathanael",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Тимофей",
+    "titel": "Timotheus",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Варавва",
+    "titel": "Barnabas",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Лука",
+    "titel": "Lukas",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Максим",
+    "titel": "Maxim",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Кирилл",
+    "titel": "Kyrillus",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Габриэль",
+    "titel": "Gabriel",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Павел",
+    "titel": "Paulus",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Эдуард",
+    "titel": "Eduard",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Ирод",
+    "titel": "Jim",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Пилат",
+    "titel": "Pilatus",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Пилат",
+    "titel": "Tim",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Виталий",
+    "titel": "Vitalij",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Леонид",
+    "titel": "Leo",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Адам",
+    "titel": "Adam",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Константин",
+    "titel": "Konstantin",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Дополнительное время",
+    "titel": "Extra Zeit",
     "score": 10,
     "korrekt": true,
     "typ": "ZUSATZZEIT"
   },
   {
-    "titel": "Дополнительное время",
+    "titel": "Extra Zeit",
     "score": 15,
     "korrekt": true,
     "typ": "ZUSATZZEIT"
   },
   {
-    "titel": "Пункты * 2",
+    "titel": "Extra Punkte",
     "score": 10,
     "korrekt": true,
     "typ": "DOPPELTE_SCORE"
   },
   {
-    "titel": "Пункты * 2",
+    "titel": "Extra Punkte",
     "score": 5,
     "korrekt": true,
     "typ": "DOPPELTE_SCORE"

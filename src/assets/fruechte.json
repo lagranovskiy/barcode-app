@@ -1,282 +1,264 @@
 [
   {
-    "titel": "Прелюбодеяение",
+    "titel": "Ehebruch",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Блуд",
+    "titel": "Unzucht",
     "score": 60,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Гнев",
+    "titel": "Zorn",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Злость",
+    "titel": "Wut",
     "score": 50,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Распри",
+    "titel": "Streit",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Ссора",
+    "titel": "Spielerei",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Нечистота",
+    "titel": "Unsauberkeit",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Грех",
+    "titel": "Sünde",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Разногласия",
+    "titel": "Unversöhnlichkeit",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Непотребство",
+    "titel": "Quatch",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Соблазны",
+    "titel": "Versuchungen",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Искушения",
+    "titel": "Götzendienst",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Идолослужение",
+    "titel": "Irrlehre",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Ереси",
+    "titel": "Magie",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Волшебство",
+    "titel": "Hass",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Магия",
+    "titel": "Feidseligkeit",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Ненависть",
+    "titel": "Mord",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Вражда",
+    "titel": "Zank",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Убийства",
+    "titel": "Trunkenheit",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Ссоры",
+    "titel": "Eifersucht",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Пьянство",
+    "titel": "Randalle",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Зависть",
-    "score": 100,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Бесчинство",
-    "score": 100,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Любовь",
+    "titel": "Liebe",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Милосердие",
+    "titel": "Barmherzigkeit",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Послушание",
+    "titel": "Gehorsamkeit",
     "score": 120,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Радость",
+    "titel": "Freude",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Вера",
+    "titel": "Glaube",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Мир",
+    "titel": "Friede",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Кротость",
+    "titel": "Sanftmut",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Долготерпение",
+    "titel": "Langmut",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Воздержание",
+    "titel": "Enthaltsamkeit",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Любовь",
+    "titel": "Liebe",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Милосердие",
+    "titel": "Barmherzigkeit",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Доброта",
+    "titel": "Güte",
     "score": 50,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Радость",
+    "titel": "Freude",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Смех",
+    "titel": "Auslachen",
     "score": 50,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Вера",
+    "titel": "Glaube",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Мир",
+    "titel": "Friede",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Кротость",
+    "titel": "Sanftmut",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Долготерпение",
+    "titel": "Langmut",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Терпение",
+    "titel": "Enthaltsamkeit",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Воздержание",
-    "score": 100,
-    "korrekt": true,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Дополнительное время",
+    "titel": "Extra Zeit",
     "score": 10,
     "korrekt": true,
     "typ": "ZUSATZZEIT"
   },
   {
-    "titel": "Дополнительное время",
+    "titel": "Extra Zeit",
     "score": 5,
     "korrekt": true,
     "typ": "ZUSATZZEIT"
   },
   {
-    "titel": "Пункты * 2",
+    "titel": "Extra Punkt",
     "score": 10,
     "korrekt": true,
     "typ": "DOPPELTE_SCORE"
   },
   {
-    "titel": "Пункты * 2",
+    "titel": "Extra Punkte",
     "score": 5,
     "korrekt": true,
     "typ": "DOPPELTE_SCORE"

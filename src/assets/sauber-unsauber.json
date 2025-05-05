@@ -1,318 +1,288 @@
 [
   {
-    "titel": "Библия",
+    "titel": "Bibel",
     "score": 150,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Богослужение",
+    "titel": "Gottesdienst",
     "score": 150,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Церковь",
+    "titel": "Gemeinde",
     "score": 150,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Братья и Сестры",
+    "titel": "Geschwister",
     "score": 120,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Христианское пение",
+    "titel": "Christliche Lieder",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Лагерь",
+    "titel": "Kinderfreizeit",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Христианские книги",
+    "titel": "Christliche Bücher",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Гитара",
+    "titel": "Gitarre",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Флейта",
+    "titel": "Klarinette",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Пианино",
+    "titel": "Klavier",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Подработка",
+    "titel": "Verdienst",
     "score": 50,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Поход",
+    "titel": "Ausflug",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Помощь по дому",
+    "titel": "Mama helfen",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Учеба",
+    "titel": "Lernen",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Целомудрие",
+    "titel": "Keuschheit",
     "score": 150,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Хорошая книга",
+    "titel": "Gutes Buch",
     "score": 80,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Пост",
+    "titel": "Fasten",
     "score": 150,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Друзья",
+    "titel": "Freunde",
     "score": 80,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Подарки",
+    "titel": "Geschenke",
     "score": 30,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Знания",
+    "titel": "Wissen",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Христианские игры",
+    "titel": "Christliche Spiele",
     "score": 70,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Христианские фильмы",
+    "titel": "Filme",
     "score": 70,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Скромная одежда",
+    "titel": "Bescheidene Kleidung",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Спорт",
+    "titel": "Sport",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Хор",
+    "titel": "Chor",
     "score": 130,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Волейбол",
+    "titel": "Volleyball",
     "score": 40,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Теннис",
+    "titel": "Tennis",
     "score": 40,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Бег",
+    "titel": "Joggen",
     "score": 40,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Поделки",
+    "titel": "Basteln",
     "score": 70,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Благовестие",
+    "titel": "Evangelisation",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Спевка",
+    "titel": "Kinderchor",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Воскресная школа",
+    "titel": "Kinderstunde",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Косметика",
+    "titel": "Make Up",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Украшения",
-    "score": 110,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Социальные сети",
-    "score": 80,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Обтягивающая одежда",
+    "titel": "Reichtum",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Роскошь",
+    "titel": "Kino",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Кинотеатр",
-    "score": 100,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Мирские друзья",
+    "titel": "Weltliche Freunde",
     "score": 120,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Похоть",
-    "score": 150,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Мирская музыка",
+    "titel": "Weltliche Musik",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Зависть",
+    "titel": "Neid",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Месть",
+    "titel": "Rache",
     "score": 60,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Месть",
+    "titel": "Rache",
     "score": 60,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Фото футболистов",
+    "titel": "Komputerspiele",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Компьютерные игры",
+    "titel": "Zigaretten",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Сигарета",
+    "titel": "Drogen",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Наркотики",
+    "titel": "Kaugummi im Gottesdienst",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Жвачка на собрании",
+    "titel": "Gerüchte verbreiten",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Сплетни",
+    "titel": "Lüge",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Ложь",
+    "titel": "Unwahheit",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Обман",
-    "score": 100,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Хитрость",
+    "titel": "List",
     "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
@@ -336,55 +306,31 @@
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Распущенные волосы",
-    "score": 100,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Смартфон",
-    "score": 100,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Короткая юбка",
-    "score": 70,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Драка",
+    "titel": "Schlägerei",
     "score": 130,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Ссора",
-    "score": 130,
-    "korrekt": false,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Дополнительное время",
+    "titel": "Extra Zeit",
     "score": 10,
     "korrekt": true,
     "typ": "ZUSATZZEIT"
   },
   {
-    "titel": "Дополнительное время",
+    "titel": "Extra Zeit",
     "score": 15,
     "korrekt": true,
     "typ": "ZUSATZZEIT"
   },
   {
-    "titel": "Пункты * 2",
+    "titel": "Extra Punkte",
     "score": 10,
     "korrekt": true,
     "typ": "DOPPELTE_SCORE"
   },
   {
-    "titel": "Пункты * 2",
+    "titel": "Extra Punkte",
     "score": 15,
     "korrekt": true,
     "typ": "DOPPELTE_SCORE"
