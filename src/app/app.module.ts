@@ -30,6 +30,8 @@ import { ZwischensummePipe } from './pipes/zwischensumme/zwischensumme.pipe';
 import { KorrekteAntwortenPipe } from './pipes/korrekte-antworten/korrekte-antworten.pipe';
 import { FalscheAntwortenPipe } from './pipes/falsche-antworten/falsche-antworten.pipe';
 import { RecordViewComponent } from './views/record-view/record-view.component';
+import { AufgabenStasComponent } from './views/aufgaben-stas/aufgaben-stas.component';
+import { AufgabenInessaComponent } from './views/aufgaben-inessa/aufgaben-inessa.component';
 
 @NgModule({
   declarations: [
@@ -38,6 +40,8 @@ import { RecordViewComponent } from './views/record-view/record-view.component';
     GameSelectorComponent,
     GameStatisticsComponent,
     FruechteDesGeistesComponent,
+    AufgabenStasComponent,
+    AufgabenInessaComponent,
     ApostelnComponent,
     SauberUnsauberComponent,
     SpielfeldComponent,

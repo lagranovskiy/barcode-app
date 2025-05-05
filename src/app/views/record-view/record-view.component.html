@@ -1,6 +1,6 @@
 <div class="container">
   <div class="row text-center">
-    <h2>Плоды духа</h2>
+    <h2>Семейный обязанности Станислава</h2>
   </div>
   <div class="row">
     <div class="col">
@@ -15,7 +15,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let treffer of getRecordList('FRUECHTE_DES_GEISTES'); let indexOfelement = index">
+          <tr *ngFor="let treffer of getRecordList('STAS'); let indexOfelement = index">
             <td>{{ indexOfelement + 1 }}</td>
             <td>
               {{ treffer.spieler.name }}
@@ -33,18 +33,17 @@
         </tbody>
       </table>
 
-      <button type="button" class="btn btn-secondary btn-lg" (click)="clearStatistics('FRUECHTE_DES_GEISTES')">Очистить статистику</button>
+      <button type="button" class="btn btn-secondary btn-lg" (click)="clearStatistics('STAS')">Очистить статистику</button>
     </div>
   </div>
   <div class="row">
     <div class="col"></div>
   </div>
   <div class="row text-center">
-    <h2>Чистое нечистое</h2>
+    <h2>Семейный обязанности Инессы</h2>
   </div>
   <div class="row">
     <div class="col">
-      <h2>Чистое нечистое</h2>
       <table class="table">
         <thead>
           <tr>
@@ -56,7 +55,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let treffer of getRecordList('SAUBER_UNSAUBER'); let indexOfelement = index">
+          <tr *ngFor="let treffer of getRecordList('INESSA'); let indexOfelement = index">
             <td>{{ indexOfelement + 1 }}</td>
             <td>
               {{ treffer.spieler.name }}
@@ -74,7 +73,7 @@
         </tbody>
       </table>
 
-      <button type="button" class="btn btn-secondary btn-lg" (click)="clearStatistics('SAUBER_UNSAUBER')">Очистить статистику</button>
+      <button type="button" class="btn btn-secondary btn-lg" (click)="clearStatistics('INESSA')">Очистить статистику</button>
     </div>
   </div>
   <div class="row">

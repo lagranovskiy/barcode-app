@@ -34,7 +34,13 @@ export class RecordViewComponent implements OnInit {
         return Spieltyp.FRUECHTE_DES_GEISTES;
 
       case 'SAUBER_UNSAUBER':
-        return Spieltyp.SAUBER_UNSAUBER;
+        return Spieltyp.SAUBER_UNSAUBER;      
+
+      case 'STAS':
+        return Spieltyp.AUFGABEN_STAS;
+
+      case 'INESSA':
+        return Spieltyp.AUFGABEN_INESSA;
     }
     return Spieltyp.FRUECHTE_DES_GEISTES;
   }
