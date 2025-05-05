@@ -26,7 +26,7 @@ export class AufgabenInessaComponent implements OnInit, OnDestroy {
   spielfragen: Spielfrage[] = [];
   spieltreffer: Spieltreffer[] = [];
 
-  spieler: Spieler = { name: 'Unbekannt', alter: 10 };
+  spieler: Spieler = { name: 'Unbekannt', alter: 8 };
   spielzeit: number = this.SPIELZEIT;
 
   spielerRegistriert = false;
@@ -45,7 +45,7 @@ export class AufgabenInessaComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.fragenEinleseService
-      .leseFragebogen(Spieltyp.AUFGABEN_STAS)
+      .leseFragebogen(Spieltyp.AUFGABEN_INESSA)
       .pipe(takeUntil(this.ngUnsubscribe))
       .subscribe((fragen) => (this.spielfragen = fragen));
   }
@@ -90,7 +90,7 @@ export class AufgabenInessaComponent implements OnInit, OnDestroy {
       punktestand: currentScore,
       datum: new Date(),
     };
-    this.recordStorage.storeRecord(Spieltyp.AUFGABEN_STAS, record);
+    this.recordStorage.storeRecord(Spieltyp.AUFGABEN_INESSA, record);
   }
 
   neueTreffer(treffer: Spieltreffer) {

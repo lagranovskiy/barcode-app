@@ -1,79 +1,79 @@
 [
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Готовить еду",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Приглашать гостей",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Зарабатывать на хлеб",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Планировать отпуск",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Воспитывать детей",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Служить Богу",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Учить немецкий",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 75,
+    "score": 50,
     "titel": "Стирать одежду",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Мыть посуду",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 100,
+    "score": 25,
     "titel": "Убираться в доме",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Читать библию",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 100,
+    "score": 50,
     "titel": "Делать подарки",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Помогать нуждающимся",
     "typ": "EIGENSCHAFT"
   },
@@ -85,13 +85,13 @@
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Мыть полы",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 100,
+    "score": 50,
     "titel": "Закупать продукты",
     "typ": "EIGENSCHAFT"
   },
@@ -103,7 +103,7 @@
   },
   {
     "korrekt": false,
-    "score": 100,
+    "score": 50,
     "titel": "Проводить домашние собрания",
     "typ": "EIGENSCHAFT"
   },
@@ -115,19 +115,19 @@
   },
   {
     "korrekt": false,
-    "score": 100,
+    "score": 50,
     "titel": "Дарить цветы",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Посещать родителей",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": false,
-    "score": 100,
+    "score": 50,
     "titel": "Выносить мусор",
     "typ": "EIGENSCHAFT"
   },
@@ -145,13 +145,13 @@
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Распределять финансы",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Заниматься документами",
     "typ": "EIGENSCHAFT"
   },
@@ -163,19 +163,19 @@
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Переносить трудности",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": true,
-    "score": 50,
+    "score": 25,
     "titel": "Тратить деньги",
     "typ": "EIGENSCHAFT"
   },
   {
     "korrekt": false,
-    "score": 100,
+    "score": 50,
     "titel": "Поливать цветы",
     "typ": "EIGENSCHAFT"
   },
