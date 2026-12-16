@@ -1,3 +1,4 @@
+import { SpracheService } from 'src/app/services/sprache/sprache.service';
 import { Spieltyp } from 'src/app/model/spieltyp.enum';
 import { RecordStorageService } from './../../services/record-storage/record-storage.service';
 import { Record } from '../../model/record.class';
@@ -10,13 +11,13 @@ import { Component } from '@angular/core';
     standalone: false
 })
 export class RecordViewComponent {
-  readonly spiele: { titel: string; typ: Spieltyp; rekorde: Record[] }[] = [
-    { titel: 'Плоды духа', typ: Spieltyp.FRUECHTE_DES_GEISTES, rekorde: [] },
-    { titel: 'Чистое и нечистое', typ: Spieltyp.SAUBER_UNSAUBER, rekorde: [] },
-    { titel: 'Апостолы', typ: Spieltyp.APOSTELN, rekorde: [] },
+  readonly spiele: { typ: Spieltyp; rekorde: Record[] }[] = [
+    { typ: Spieltyp.FRUECHTE_DES_GEISTES, rekorde: [] },
+    { typ: Spieltyp.SAUBER_UNSAUBER, rekorde: [] },
+    { typ: Spieltyp.APOSTELN, rekorde: [] },
   ];
 
-  constructor(private recordStorage: RecordStorageService) {
+  constructor(private recordStorage: RecordStorageService, readonly sprache: SpracheService) {
     this.ladeRekorde();
   }
 

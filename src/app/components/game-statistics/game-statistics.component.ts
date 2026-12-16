@@ -1,3 +1,4 @@
+import { SpracheService } from 'src/app/services/sprache/sprache.service';
 import { Observable, Subject, takeUntil } from 'rxjs';
 import { Spieltreffer } from './../../model/spieltreffer.class';
 import { Component, Input, OnInit } from '@angular/core';
@@ -22,7 +23,7 @@ export class GameStatisticsComponent implements OnInit {
     'titel'
   ];
 
-  constructor() {}
+  constructor(readonly sprache: SpracheService) {}
 
   ngOnInit(): void {}
 

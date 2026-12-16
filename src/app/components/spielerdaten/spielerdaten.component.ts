@@ -1,3 +1,4 @@
+import { SpracheService } from 'src/app/services/sprache/sprache.service';
 import { Spieler } from '../../model/spieler.class';
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
@@ -17,7 +18,7 @@ export class SpielerdatenComponent implements OnInit {
     alter: ['', [Validators.required]],
   });
 
-  constructor(private readonly fb: FormBuilder) {}
+  constructor(private readonly fb: FormBuilder, readonly sprache: SpracheService) {}
 
   ngOnInit(): void {}
 

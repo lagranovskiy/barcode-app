@@ -2,6 +2,17 @@
   <span>J316 QR</span>
   <span class="example-spacer"></span>
 
+  <div class="btn-group me-2" role="group" aria-label="Sprache / Язык">
+    <button type="button" class="btn btn-sm" lang="ru"
+      [ngClass]="sprache.aktuell === 'ru' ? 'btn-primary' : 'btn-outline-primary'"
+      [attr.aria-pressed]="sprache.aktuell === 'ru'"
+      (click)="sprache.waehle('ru')">Русский</button>
+    <button type="button" class="btn btn-sm" lang="de"
+      [ngClass]="sprache.aktuell === 'de' ? 'btn-primary' : 'btn-outline-primary'"
+      [attr.aria-pressed]="sprache.aktuell === 'de'"
+      (click)="sprache.waehle('de')">Deutsch</button>
+  </div>
+
   <button mat-icon-button class="favorite-icon"  routerLink="/rekorde">
     <mat-icon>receipt_long</mat-icon>
   </button>

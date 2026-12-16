@@ -1,3 +1,4 @@
+import { SpracheService } from 'src/app/services/sprache/sprache.service';
 import { Spieltreffer } from './../../model/spieltreffer.class';
 import { QrFrageAnzeigeComponent } from './../qr-frage-anzeige/qr-frage-anzeige.component';
 import { Fragenstapel } from './../../model/fragenstapel.class';
@@ -35,10 +36,10 @@ export class SpielfeldComponent implements OnInit {
 
   aktuellerQrCode: string = '';
 
-  constructor(private snackBar: MatSnackBar) {}
+  constructor(private snackBar: MatSnackBar, private sprache: SpracheService) {}
 
   getroffen(frage: Spieltreffer) {
-    this.snackBar.open(frage.tatsaechlicheScore + ' очков', undefined, {
+    this.snackBar.open(frage.tatsaechlicheScore + ' ' + this.sprache.texte.punkte, undefined, {
       duration: 1000,
       verticalPosition: 'top',
       horizontalPosition: 'center',
@@ -52,6 +53,8 @@ export class SpielfeldComponent implements OnInit {
 
   handleKeyboardEvent(event: KeyboardEvent) {
     if (event.key === 'Enter') {
+      // Das Enter des Scanners darf keinen fokussierten Knopf auslösen
+      event.preventDefault();
       this.shoot(this.aktuellerQrCode);
       this.aktuellerQrCode = '';
     } else if (event.key.length === 1) {

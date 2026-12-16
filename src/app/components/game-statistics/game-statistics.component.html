@@ -5,8 +5,8 @@
         <table class="table">
           <thead>
             <tr>
-              <th scope="col">Попадание</th>
-              <th scope="col">Очки</th>
+              <th scope="col">{{ sprache.texte.treffer }}</th>
+              <th scope="col">{{ sprache.texte.punkteTitel }}</th>
             </tr>
           </thead>
           <tbody>
@@ -41,22 +41,22 @@
 <div class="fixed-bottom">
   <div class="row shadow-lg p-3 mb-1 bg-body rounded">
     <div class="col text-center fs-2">
-      Твой результат <strong>{{ spieltreffer | zwischensumme }}</strong> очков
+      {{ sprache.texte.deinErgebnis }} <strong>{{ spieltreffer | zwischensumme }}</strong> {{ sprache.texte.punkte }}
     </div>
     <div class="col text-center fs-2">
       <strong class="text-success">{{
         spieltreffer | korrekteAntworten
       }}</strong>
-      верно |
+      {{ sprache.texte.richtig }} |
       <strong class="text-danger">{{ spieltreffer | falscheAntworten }}</strong>
-      ошибки
+      {{ sprache.texte.falsch }}
     </div>
     <div class="col text-center fs-2">
-      Осталось
+      {{ sprache.texte.nochUebrig }}
       <strong [ngClass]="spielzeit < 10 ? 'text-danger' : 'text-success'">
         {{ spielzeit }}
       </strong>
-      секунд
+      {{ sprache.texte.sekunden }}
     </div>
   </div>
 </div>

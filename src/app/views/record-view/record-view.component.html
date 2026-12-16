@@ -1,15 +1,15 @@
 <div class="container">
   @for (spiel of spiele; track spiel) {
     <div class="mb-5">
-      <h2 class="text-center">{{ spiel.titel }}</h2>
+      <h2 class="text-center">{{ sprache.texte.spiele[spiel.typ].titel }}</h2>
       <table class="table">
         <thead>
           <tr>
-            <th scope="col">Место</th>
-            <th scope="col">Имя</th>
-            <th scope="col">Возраст</th>
-            <th scope="col">Очки</th>
-            <th scope="col">Дата</th>
+            <th scope="col">{{ sprache.texte.platz }}</th>
+            <th scope="col">{{ sprache.texte.name }}</th>
+            <th scope="col">{{ sprache.texte.alter }}</th>
+            <th scope="col">{{ sprache.texte.punkteTitel }}</th>
+            <th scope="col">{{ sprache.texte.datum }}</th>
           </tr>
         </thead>
         <tbody>
@@ -29,7 +29,7 @@
         class="btn btn-secondary btn-lg"
         (click)="clearStatistics(spiel.typ)"
         >
-        Очистить статистику
+        {{ sprache.texte.statistikLeeren }}
       </button>
     </div>
   }

@@ -1,27 +1,27 @@
-<h2>Кто будет играть?</h2>
+<h2>{{ sprache.texte.werSpielt }}</h2>
 <form class="example-form" [formGroup]="spielerForm">
   <mat-form-field class="example-full-width form-control-lg" appearance="fill">
-    <mat-label>Твое имя</mat-label>
-    <input type="text" matInput formControlName="spielername" placeholder="Твое имя">
+    <mat-label>{{ sprache.texte.deinName }}</mat-label>
+    <input type="text" matInput formControlName="spielername" [placeholder]="sprache.texte.deinName">
     @if (spielerForm.controls['spielername'].hasError('required')) {
       <mat-error>
-        Имя вводить нужно <strong>обязательно</strong>
+        {{ sprache.texte.nameFehlt }}
       </mat-error>
     }
   </mat-form-field>
 
   <mat-form-field class="example-full-width form-control-lg" appearance="fill">
-    <mat-label>Твой возраст</mat-label>
-    <input type="number" matInput formControlName="alter" placeholder="Твой Возраст">
+    <mat-label>{{ sprache.texte.deinAlter }}</mat-label>
+    <input type="number" matInput formControlName="alter" [placeholder]="sprache.texte.deinAlter">
     @if (spielerForm.controls['alter'].hasError('required')) {
       <mat-error>
-        Возраст вводить нужно <strong>обязательно</strong>
+        {{ sprache.texte.alterFehlt }}
       </mat-error>
     }
   </mat-form-field>
 
 
   <button type="button" class="btn btn-primary btn-lg" (click)="start()" [disabled]="spielerForm.invalid">
-    Я готов
+    {{ sprache.texte.bereit }}
   </button>
 </form>

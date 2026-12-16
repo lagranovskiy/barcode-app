@@ -1,3 +1,4 @@
+import { SpracheService } from 'src/app/services/sprache/sprache.service';
 import { Record } from './../../model/record.class';
 import { RecordStorageService } from './../../services/record-storage/record-storage.service';
 import { TimerService } from './../../services/timer/timer.service';
@@ -41,7 +42,8 @@ export class ApostelnComponent implements OnInit, OnDestroy {
   constructor(
     private fragenEinleseService: FragenEinleseService,
     private timerService: TimerService,
-    private recordStorage: RecordStorageService
+    private recordStorage: RecordStorageService,
+    readonly sprache: SpracheService
   ) {}
 
   ngOnInit(): void {
