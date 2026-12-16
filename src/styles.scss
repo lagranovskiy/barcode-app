@@ -67,6 +67,13 @@ h1, h2 {
 .bude-sauber { --bude: var(--blau); }
 .bude-aposteln { --bude: #e39a00; }
 
+/* Während des Spiels gehört der ganze Bildschirm den Zielen */
+:root:has(app-spielfeld) {
+  --kopf: 0px;
+
+  app-navigation { display: none; }
+}
+
 /* Spielansicht: füllt genau den Bildschirm, damit alle neun Ziele sichtbar sind */
 .bude {
   position: relative;

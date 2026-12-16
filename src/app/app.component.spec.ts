@@ -15,4 +15,14 @@ describe('AppComponent', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('header').textContent).toContain('J316 QR');
   });
+
+  it('blendet die Navigation aus, solange ein Spielfeld zu sehen ist', () => {
+    const navigation = document.createElement('app-navigation');
+    const spielfeld = document.createElement('app-spielfeld');
+    document.body.append(navigation, spielfeld);
+    expect(getComputedStyle(navigation).display).toBe('none');
+    spielfeld.remove();
+    expect(getComputedStyle(navigation).display).not.toBe('none');
+    navigation.remove();
+  });
 });
