@@ -1,62 +1,48 @@
-<div class="container">
-  <div class="row">
-    <div class="col">
-      @if (detailsAnzeigen) {
-        <table class="table">
-          <thead>
-            <tr>
-              <th scope="col">{{ sprache.texte.treffer }}</th>
-              <th scope="col">{{ sprache.texte.punkteTitel }}</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (treffer of spieltreffer; track treffer) {
-              <tr>
-                <td
-              [ngClass]="
-                treffer.antwortKorrekt ? 'table-success' : 'table-danger'
-              "
-                  >
-                  {{ treffer.titel }}
-                </td>
-                <td
-              [ngClass]="
-                treffer.antwortKorrekt ? 'table-success' : 'table-danger'
-              "
-                  >
-                  {{ treffer.tatsaechlicheScore }}
-                  @if (treffer.istDupliziert) {
-                    <strong>(*2)</strong>
-                  }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
-      }
+@if (detailsAnzeigen) {
+  <h1>
+    {{ sprache.texte.deinErgebnis }}
+    <strong>{{ spieltreffer | zwischensumme }}</strong>
+  </h1>
+  <p class="bilanz">
+    {{ spieltreffer | korrekteAntworten }} {{ sprache.texte.richtig }},
+    {{ spieltreffer | falscheAntworten }} {{ sprache.texte.falsch }}
+  </p>
+  <ng-content></ng-content>
+  @if (spieltreffer.length) {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ sprache.texte.treffer }}</th>
+          <th scope="col">{{ sprache.texte.punkteTitel }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (treffer of spieltreffer; track treffer) {
+          <tr [class.falsch]="!treffer.antwortKorrekt">
+            <td>{{ treffer.titel }}</td>
+            <td>
+              {{ treffer.tatsaechlicheScore }}
+              @if (treffer.istDupliziert) {
+                <strong>(×2)</strong>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+} @else {
+  <div class="anzeigetafel">
+    <div>
+      {{ sprache.texte.deinErgebnis }}
+      <strong>{{ spieltreffer | zwischensumme }}</strong>
+    </div>
+    <div>
+      <strong>{{ spieltreffer | korrekteAntworten }}</strong> {{ sprache.texte.richtig }},
+      <strong>{{ spieltreffer | falscheAntworten }}</strong> {{ sprache.texte.falsch }}
+    </div>
+    <div [class.knapp]="spielzeit < 10">
+      {{ sprache.texte.nochUebrig }} <strong>{{ spielzeit }}</strong> {{ sprache.texte.sekunden }}
     </div>
   </div>
-</div>
-
-<div class="fixed-bottom">
-  <div class="row shadow-lg p-3 mb-1 bg-body rounded">
-    <div class="col text-center fs-2">
-      {{ sprache.texte.deinErgebnis }} <strong>{{ spieltreffer | zwischensumme }}</strong> {{ sprache.texte.punkte }}
-    </div>
-    <div class="col text-center fs-2">
-      <strong class="text-success">{{
-        spieltreffer | korrekteAntworten
-      }}</strong>
-      {{ sprache.texte.richtig }} |
-      <strong class="text-danger">{{ spieltreffer | falscheAntworten }}</strong>
-      {{ sprache.texte.falsch }}
-    </div>
-    <div class="col text-center fs-2">
-      {{ sprache.texte.nochUebrig }}
-      <strong [ngClass]="spielzeit < 10 ? 'text-danger' : 'text-success'">
-        {{ spielzeit }}
-      </strong>
-      {{ sprache.texte.sekunden }}
-    </div>
-  </div>
-</div>
+}

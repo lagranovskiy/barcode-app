@@ -1,14 +1,11 @@
-<div class="container text-center">
+<main class="bude bude-aposteln">
+  <div class="markise"></div>
+
   @if (!spielerRegistriert) {
-    <app-spielerdaten
-      (spielerBereit)="spielerBereit($event)"
-    ></app-spielerdaten>
+    <app-spielerdaten (spielerBereit)="spielerBereit($event)"></app-spielerdaten>
   }
 
   <app-countdown (countdownAbgelaufen)="spielStarten()"></app-countdown>
-  @if (spielerRegistriert && !spielLauft) {
-    <button type="button" class="btn btn-primary btn-lg" (click)="spielErneutStarten()">{{ sprache.texte.nochmal }}</button>
-  }
 
   @if (spielLauft) {
     <app-spielfeld
@@ -18,10 +15,13 @@
     ></app-spielfeld>
   }
 
-  <app-game-statistics
-    [spieltreffer]="spieltreffer"
-    [spielzeit]="spielzeit"
-    [detailsAnzeigen]="spielerRegistriert && !spielLauft"
-  ></app-game-statistics>
-
-</div>
+  @if (spielerRegistriert) {
+    <app-game-statistics
+      [spieltreffer]="spieltreffer"
+      [spielzeit]="spielzeit"
+      [detailsAnzeigen]="!spielLauft"
+    >
+      <button type="button" class="knopf" (click)="spielErneutStarten()">{{ sprache.texte.nochmal }}</button>
+    </app-game-statistics>
+  }
+</main>

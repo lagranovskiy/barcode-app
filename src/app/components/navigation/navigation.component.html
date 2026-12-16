@@ -1,22 +1,22 @@
-<mat-toolbar>
-  <span>J316 QR</span>
-  <span class="example-spacer"></span>
+<header>
+  <a class="logo" routerLink="/start" [attr.aria-label]="sprache.texte.startseite">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="15" fill="#fff" />
+      <circle cx="16" cy="16" r="11" fill="#d62f33" />
+      <circle cx="16" cy="16" r="7" fill="#fff" />
+      <circle cx="16" cy="16" r="3.5" fill="#d62f33" />
+    </svg>
+    <span>J316 QR</span>
+  </a>
 
-  <div class="btn-group me-2" role="group" aria-label="Sprache / Язык">
-    <button type="button" class="btn btn-sm" lang="ru"
-      [ngClass]="sprache.aktuell === 'ru' ? 'btn-primary' : 'btn-outline-primary'"
+  <div class="sprachen" role="group" aria-label="Sprache / Язык">
+    <button type="button" lang="ru"
       [attr.aria-pressed]="sprache.aktuell === 'ru'"
       (click)="sprache.waehle('ru')">Русский</button>
-    <button type="button" class="btn btn-sm" lang="de"
-      [ngClass]="sprache.aktuell === 'de' ? 'btn-primary' : 'btn-outline-primary'"
+    <button type="button" lang="de"
       [attr.aria-pressed]="sprache.aktuell === 'de'"
       (click)="sprache.waehle('de')">Deutsch</button>
   </div>
 
-  <button mat-icon-button class="favorite-icon"  routerLink="/rekorde">
-    <mat-icon>receipt_long</mat-icon>
-  </button>
-  <button mat-icon-button class="favorite-icon"  routerLink="/start">
-    <mat-icon>power_settings_new</mat-icon>
-  </button>
-</mat-toolbar>
+  <a class="rekorde" routerLink="/rekorde">{{ sprache.texte.rekorde }}</a>
+</header>

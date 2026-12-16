@@ -1,0 +1,18 @@
+.zahl {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: min(50vh, 40vw);
+  color: var(--gelb);
+  animation: einschlag 1s ease-out both;
+}
+
+@keyframes einschlag {
+  from { transform: scale(1.7); opacity: 0; }
+  25% { transform: scale(1); opacity: 1; }
+  80% { transform: scale(0.95); opacity: 1; }
+  to { transform: scale(0.8); opacity: 0; }
+}

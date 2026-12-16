@@ -4,7 +4,12 @@ export type Sprache = 'ru' | 'de';
 
 export interface Texte {
   spiele: { [typ in Spieltyp]: { titel: string; beschreibung: string } };
+  spielWaehlen: string;
   spielBeginnen: string;
+  startseite: string;
+  rekorde: string;
+  keineRekorde: string;
+  sekundenKurz: string;
   werSpielt: string;
   deinName: string;
   deinAlter: string;
@@ -45,14 +50,19 @@ export const TEXTE: { [sprache in Sprache]: Texte } = {
         beschreibung: 'А вы знаете апостолов Иисуса Христа?',
       },
     },
+    spielWaehlen: 'Выбери игру',
     spielBeginnen: 'Начать игру',
+    startseite: 'На главную',
+    rekorde: 'Рекорды',
+    keineRekorde: 'Пока нет рекордов. Сыграй первую игру!',
+    sekundenKurz: 'сек',
     werSpielt: 'Кто будет играть?',
     deinName: 'Твое имя',
     deinAlter: 'Твой возраст',
     nameFehlt: 'Имя вводить нужно обязательно',
     alterFehlt: 'Возраст вводить нужно обязательно',
     bereit: 'Я готов',
-    nochmal: 'Старт',
+    nochmal: 'Сыграть ещё раз',
     treffer: 'Попадание',
     punkte: 'очков',
     punkteTitel: 'Очки',
@@ -84,14 +94,19 @@ export const TEXTE: { [sprache in Sprache]: Texte } = {
         beschreibung: 'Kennst du die Apostel Jesu Christi?',
       },
     },
+    spielWaehlen: 'Wähle ein Spiel',
     spielBeginnen: 'Spiel beginnen',
+    startseite: 'Zur Startseite',
+    rekorde: 'Rekorde',
+    keineRekorde: 'Noch keine Rekorde. Spiel die erste Runde!',
+    sekundenKurz: 'Sek.',
     werSpielt: 'Wer spielt?',
     deinName: 'Dein Name',
     deinAlter: 'Dein Alter',
     nameFehlt: 'Bitte gib deinen Namen ein',
     alterFehlt: 'Bitte gib dein Alter ein',
     bereit: 'Ich bin bereit',
-    nochmal: 'Start',
+    nochmal: 'Nochmal spielen',
     treffer: 'Treffer',
     punkte: 'Punkte',
     punkteTitel: 'Punkte',

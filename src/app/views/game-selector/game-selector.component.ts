@@ -11,9 +11,9 @@ import { Component, OnInit } from '@angular/core';
 export class GameSelectorComponent implements OnInit {
 
   readonly spiele = [
-    { typ: Spieltyp.FRUECHTE_DES_GEISTES, bild: 'assets/fruechte.svg', pfad: '/fruechte-des-geistes' },
-    { typ: Spieltyp.SAUBER_UNSAUBER, bild: 'assets/sauber-unsauber.svg', pfad: '/sauber-unsauber' },
-    { typ: Spieltyp.APOSTELN, bild: 'assets/aposteln.svg', pfad: '/aposteln' },
+    { typ: Spieltyp.FRUECHTE_DES_GEISTES, bude: 'bude-fruechte', bild: 'assets/fruechte.svg', pfad: '/fruechte-des-geistes' },
+    { typ: Spieltyp.SAUBER_UNSAUBER, bude: 'bude-sauber', bild: 'assets/sauber-unsauber.svg', pfad: '/sauber-unsauber' },
+    { typ: Spieltyp.APOSTELN, bude: 'bude-aposteln', bild: 'assets/aposteln.svg', pfad: '/aposteln' },
   ];
 
   constructor(readonly sprache: SpracheService) { }

@@ -1,4 +1,3 @@
-import { SpracheService } from 'src/app/services/sprache/sprache.service';
 import { Spieltreffer } from './../../model/spieltreffer.class';
 import { QrFrageAnzeigeComponent } from './../qr-frage-anzeige/qr-frage-anzeige.component';
 import { Fragenstapel } from './../../model/fragenstapel.class';
@@ -11,7 +10,6 @@ import {
   EventEmitter,
   ViewChildren,
 } from '@angular/core';
-import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
     selector: 'app-spielfeld',
@@ -35,17 +33,6 @@ export class SpielfeldComponent implements OnInit {
   @ViewChildren(QrFrageAnzeigeComponent) qrFelder!: QrFrageAnzeigeComponent[];
 
   aktuellerQrCode: string = '';
-
-  constructor(private snackBar: MatSnackBar, private sprache: SpracheService) {}
-
-  getroffen(frage: Spieltreffer) {
-    this.snackBar.open(frage.tatsaechlicheScore + ' ' + this.sprache.texte.punkte, undefined, {
-      duration: 1000,
-      verticalPosition: 'top',
-      horizontalPosition: 'center',
-    });
-    this.qrcodeGetroffen.emit(frage);
-  }
 
   shoot(shootCode: any) {
     this.qrFelder.forEach((feld) => feld.shoot(shootCode));

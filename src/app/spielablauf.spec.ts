@@ -1,5 +1,5 @@
 import { Type } from '@angular/core';
-import { ComponentFixture, fakeAsync, flush, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppModule } from './app.module';
@@ -52,7 +52,7 @@ SPIELE.forEach(([name, komponente, spieltyp]) => {
     function starteSpiel() {
       fixture.componentInstance.spielerBereit({ name: 'Test', alter: 12 });
       fixture.detectChanges();
-      tick(2000); // Countdown vor dem Spiel
+      tick(3000); // Countdown vor dem Spiel
       tick(0);
     }
 
@@ -66,13 +66,16 @@ SPIELE.forEach(([name, komponente, spieltyp]) => {
       scanne(code);
       scanne(code);
       expect(spiel.spieltreffer.length).toBe(1);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelectorAll('.treffer').length).toBe(1);
 
       tick(1000);
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('.treffer')).toBeNull();
       expect(felder[0].codeSichtbar).toBeTrue();
       scanne(felder[0].aktuelleCode);
       expect(spiel.spieltreffer.length).toBe(2);
       fixture.destroy();
-      flush(); // Einblendung der Punkte
     }));
 
     it('speichert den Rekord am Spielende und zeigt ihn an', fakeAsync(() => {

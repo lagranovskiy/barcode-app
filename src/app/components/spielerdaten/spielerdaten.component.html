@@ -1,27 +1,19 @@
-<h2>{{ sprache.texte.werSpielt }}</h2>
-<form class="example-form" [formGroup]="spielerForm">
-  <mat-form-field class="example-full-width form-control-lg" appearance="fill">
-    <mat-label>{{ sprache.texte.deinName }}</mat-label>
-    <input type="text" matInput formControlName="spielername" [placeholder]="sprache.texte.deinName">
-    @if (spielerForm.controls['spielername'].hasError('required')) {
-      <mat-error>
-        {{ sprache.texte.nameFehlt }}
-      </mat-error>
-    }
-  </mat-form-field>
+<form [formGroup]="spielerForm" (ngSubmit)="start()">
+  <h1>{{ sprache.texte.werSpielt }}</h1>
 
-  <mat-form-field class="example-full-width form-control-lg" appearance="fill">
-    <mat-label>{{ sprache.texte.deinAlter }}</mat-label>
-    <input type="number" matInput formControlName="alter" [placeholder]="sprache.texte.deinAlter">
-    @if (spielerForm.controls['alter'].hasError('required')) {
-      <mat-error>
-        {{ sprache.texte.alterFehlt }}
-      </mat-error>
-    }
-  </mat-form-field>
+  <label for="spielername">{{ sprache.texte.deinName }}</label>
+  <input id="spielername" type="text" formControlName="spielername" autocomplete="off">
+  @if (spielerForm.controls['spielername'].touched && spielerForm.controls['spielername'].invalid) {
+    <p class="fehler">{{ sprache.texte.nameFehlt }}</p>
+  }
 
+  <label for="alter">{{ sprache.texte.deinAlter }}</label>
+  <input id="alter" type="number" min="1" formControlName="alter">
+  @if (spielerForm.controls['alter'].touched && spielerForm.controls['alter'].invalid) {
+    <p class="fehler">{{ sprache.texte.alterFehlt }}</p>
+  }
 
-  <button type="button" class="btn btn-primary btn-lg" (click)="start()" [disabled]="spielerForm.invalid">
+  <button type="submit" class="knopf" [disabled]="spielerForm.invalid">
     {{ sprache.texte.bereit }}
   </button>
 </form>

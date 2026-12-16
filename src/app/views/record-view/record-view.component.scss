@@ -1,0 +1,54 @@
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+h1 {
+  margin-bottom: clamp(1.25rem, 4vh, 2.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  font-weight: 900;
+}
+
+.tafeln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1.5rem;
+  align-items: start;
+}
+
+section {
+  padding: 1.4rem;
+  border-top: 10px solid var(--bude);
+  background: #fff;
+}
+
+h2 { margin-bottom: 1rem; font-size: 1.4rem; }
+
+p { margin: 0; }
+
+table { width: 100%; }
+
+th { padding: 0.3rem 0.4rem; font-size: 0.9rem; font-weight: 600; }
+
+td {
+  padding: 0.5rem 0.4rem;
+  border-top: 1px solid #cfe1e5;
+  overflow-wrap: anywhere;
+}
+
+.datum { white-space: nowrap; }
+
+tbody tr:first-child { font-size: 1.25rem; font-weight: 800; }
+
+th:last-child, td:last-child { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+.leeren {
+  margin-top: 1rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: none;
+  color: var(--tinte);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}

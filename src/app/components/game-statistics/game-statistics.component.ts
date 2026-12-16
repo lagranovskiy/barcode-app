@@ -7,6 +7,7 @@ import { Component, Input, OnInit } from '@angular/core';
     selector: 'app-game-statistics',
     templateUrl: './game-statistics.component.html',
     styleUrls: ['./game-statistics.component.scss'],
+    host: { '[class.ergebnis]': 'detailsAnzeigen' },
     standalone: false
 })
 export class GameStatisticsComponent implements OnInit {

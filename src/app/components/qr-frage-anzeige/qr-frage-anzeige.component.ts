@@ -5,8 +5,12 @@ import {
 } from 'rxjs';
 import { Spielfrage } from './../../model/spielfrage.interface';
 import { Fragenstapel } from './../../model/fragenstapel.class';
+import { SpracheService } from 'src/app/services/sprache/sprache.service';
+import { ExplosionComponent } from '../explosion/explosion.component';
 import {
   Component,
+  ElementRef,
+  ViewChild,
   OnInit,
   Input,
   OnDestroy,
@@ -20,6 +24,7 @@ import { XORShift } from 'random-seedable';
     selector: 'app-qr-frage-anzeige',
     templateUrl: './qr-frage-anzeige.component.html',
     styleUrls: ['./qr-frage-anzeige.component.scss'],
+    host: { '[class.getroffen]': '!!letzterTreffer' },
     standalone: false
 })
 export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
@@ -29,8 +34,13 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
   @Output()
   readonly qrcodeGetroffen: EventEmitter<Spieltreffer> = new EventEmitter<Spieltreffer>();
 
+  @ViewChild(ExplosionComponent) private explosion!: ExplosionComponent;
+
   aktuelleCode!: string;
   aktuelleFrage: Spielfrage | undefined;
+
+  /** Treffer, dessen Explosion gerade zu sehen ist */
+  letzterTreffer: Spieltreffer | undefined;
 
   aktuelleScore: number = 0;
   aktuelleIcon: string = './assets/target.png';
@@ -46,7 +56,11 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
   private fragenstapel: Fragenstapel = new Fragenstapel([]);
   private ablaufSubscription: Subscription | undefined;
 
-  constructor(private timerService: TimerService) {}
+  constructor(
+    private timerService: TimerService,
+    private host: ElementRef<HTMLElement>,
+    private sprache: SpracheService
+  ) {}
 
   ngOnInit(): void {}
 
@@ -71,7 +85,33 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
       this.aktuelleFrage = undefined;
       this.pauseUndNaechsteFrage();
       this.qrcodeGetroffen.emit(spieltreffer);
+      this.explodiere(spieltreffer);
     }
+  }
+
+  punkteText(typ: Treffertyp, punkte: number): string {
+    switch (typ) {
+      case Treffertyp.ZUSATZZEIT:
+        return punkte + ' ' + this.sprache.texte.sekundenKurz;
+      case Treffertyp.DOPPELTE_SCORE:
+        return '×2';
+      case Treffertyp.EIGENSCHAFT:
+        return '' + punkte;
+    }
+  }
+
+  private explodiere(treffer: Spieltreffer) {
+    this.letzterTreffer = treffer;
+    const art =
+      treffer.typ !== Treffertyp.EIGENSCHAFT
+        ? 'bonus'
+        : treffer.antwortKorrekt
+        ? 'richtig'
+        : 'falsch';
+    this.explosion.starte(
+      this.host.nativeElement.querySelector<HTMLCanvasElement>('qrcode canvas'),
+      art
+    );
   }
 
   start(fragenstapel: Fragenstapel) {
@@ -86,6 +126,7 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
   }
 
   stop() {
+    this.letzterTreffer = undefined;
     this.ablaufSubscription?.unsubscribe();
     this.aktuelleFrage = undefined;
     this.aktuelleCode = '';
@@ -105,6 +146,7 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
       this.minShowTime,
       this.maxShowTime
     );
+    this.letzterTreffer = undefined;
     this.getNeueZufallsfrage();
 
     this.ablaufSubscription?.unsubscribe();

@@ -1,18 +1,18 @@
-<div class="container">
-  <mat-grid-list cols="2" rowHeight="1:1">
+<main>
+  <h1>{{ sprache.texte.spielWaehlen }}</h1>
+  <div class="buden">
     @for (spiel of spiele; track spiel.typ) {
-      <mat-grid-tile>
-        <div class="card text-center" style="width: 28rem">
-          <img [src]="spiel.bild" alt="" class="card-img-top" />
-          <div class="card-body">
-            <h2 class="card-title">{{ sprache.texte.spiele[spiel.typ].titel }}</h2>
-            <p class="card-text">{{ sprache.texte.spiele[spiel.typ].beschreibung }}</p>
-            <button type="button" class="btn btn-primary btn-lg" [routerLink]="spiel.pfad">
-              {{ sprache.texte.spielBeginnen }}
-            </button>
-          </div>
+      <section [ngClass]="spiel.bude">
+        <div class="markise"></div>
+        <img [src]="spiel.bild" alt="" />
+        <div class="theke">
+          <h2>{{ sprache.texte.spiele[spiel.typ].titel }}</h2>
+          <p>{{ sprache.texte.spiele[spiel.typ].beschreibung }}</p>
+          <button type="button" class="knopf" [routerLink]="spiel.pfad">
+            {{ sprache.texte.spielBeginnen }}
+          </button>
         </div>
-      </mat-grid-tile>
+      </section>
     }
-  </mat-grid-list>
-</div>
+  </div>
+</main>

@@ -11,10 +11,10 @@ import { Component } from '@angular/core';
     standalone: false
 })
 export class RecordViewComponent {
-  readonly spiele: { typ: Spieltyp; rekorde: Record[] }[] = [
-    { typ: Spieltyp.FRUECHTE_DES_GEISTES, rekorde: [] },
-    { typ: Spieltyp.SAUBER_UNSAUBER, rekorde: [] },
-    { typ: Spieltyp.APOSTELN, rekorde: [] },
+  readonly spiele: { bude: string; typ: Spieltyp; rekorde: Record[] }[] = [
+    { bude: 'bude-fruechte', typ: Spieltyp.FRUECHTE_DES_GEISTES, rekorde: [] },
+    { bude: 'bude-sauber', typ: Spieltyp.SAUBER_UNSAUBER, rekorde: [] },
+    { bude: 'bude-aposteln', typ: Spieltyp.APOSTELN, rekorde: [] },
   ];
 
   constructor(private recordStorage: RecordStorageService, readonly sprache: SpracheService) {

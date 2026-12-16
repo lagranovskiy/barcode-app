@@ -1,36 +1,39 @@
-<div class="container">
-  @for (spiel of spiele; track spiel) {
-    <div class="mb-5">
-      <h2 class="text-center">{{ sprache.texte.spiele[spiel.typ].titel }}</h2>
-      <table class="table">
-        <thead>
-          <tr>
-            <th scope="col">{{ sprache.texte.platz }}</th>
-            <th scope="col">{{ sprache.texte.name }}</th>
-            <th scope="col">{{ sprache.texte.alter }}</th>
-            <th scope="col">{{ sprache.texte.punkteTitel }}</th>
-            <th scope="col">{{ sprache.texte.datum }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (treffer of spiel.rekorde; track treffer; let platz = $index) {
-            <tr>
-              <td>{{ platz + 1 }}</td>
-              <td>{{ treffer.spieler.name }}</td>
-              <td>{{ treffer.spieler.alter }}</td>
-              <td>{{ treffer.punktestand }}</td>
-              <td>{{ treffer.datum | date: 'dd-MM-yyyy' }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-      <button
-        type="button"
-        class="btn btn-secondary btn-lg"
-        (click)="clearStatistics(spiel.typ)"
-        >
-        {{ sprache.texte.statistikLeeren }}
-      </button>
-    </div>
-  }
-</div>
+<main>
+  <h1>{{ sprache.texte.rekorde }}</h1>
+  <div class="tafeln">
+    @for (spiel of spiele; track spiel) {
+      <section [ngClass]="spiel.bude">
+        <h2>{{ sprache.texte.spiele[spiel.typ].titel }}</h2>
+        @if (spiel.rekorde.length) {
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">{{ sprache.texte.platz }}</th>
+                <th scope="col">{{ sprache.texte.name }}</th>
+                <th scope="col">{{ sprache.texte.alter }}</th>
+                <th scope="col">{{ sprache.texte.datum }}</th>
+                <th scope="col">{{ sprache.texte.punkteTitel }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (treffer of spiel.rekorde; track treffer; let platz = $index) {
+                <tr>
+                  <td>{{ platz + 1 }}</td>
+                  <td>{{ treffer.spieler.name }}</td>
+                  <td>{{ treffer.spieler.alter }}</td>
+                  <td class="datum">{{ treffer.datum | date: 'dd.MM.yy' }}</td>
+                  <td>{{ treffer.punktestand }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+          <button type="button" class="leeren" (click)="clearStatistics(spiel.typ)">
+            {{ sprache.texte.statistikLeeren }}
+          </button>
+        } @else {
+          <p>{{ sprache.texte.keineRekorde }}</p>
+        }
+      </section>
+    }
+  </div>
+</main>

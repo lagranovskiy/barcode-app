@@ -13,6 +13,6 @@ describe('AppComponent', () => {
 });
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('mat-toolbar').textContent).toContain('J316 QR');
+    expect(fixture.nativeElement.querySelector('header').textContent).toContain('J316 QR');
   });
 });
