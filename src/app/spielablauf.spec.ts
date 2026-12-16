@@ -1,9 +1,6 @@
 import { Type } from '@angular/core';
 import { ComponentFixture, fakeAsync, flush, TestBed, tick } from '@angular/core/testing';
-import {
-  HttpClientTestingModule,
-  HttpTestingController,
-} from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppModule } from './app.module';
 import { Spieltyp } from './model/spieltyp.enum';
@@ -11,6 +8,7 @@ import { ApostelnComponent } from './views/aposteln/aposteln.component';
 import { FruechteDesGeistesComponent } from './views/fruechte-des-geistes/fruechte-des-geistes.component';
 import { RecordViewComponent } from './views/record-view/record-view.component';
 import { SauberUnsauberComponent } from './views/sauber-unsauber/sauber-unsauber.component';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 type Spiel = ApostelnComponent | FruechteDesGeistesComponent | SauberUnsauberComponent;
 
@@ -41,8 +39,9 @@ SPIELE.forEach(([name, komponente, spieltyp]) => {
     beforeEach(() => {
       localStorage.removeItem(spieltyp);
       TestBed.configureTestingModule({
-        imports: [AppModule, HttpClientTestingModule, RouterTestingModule],
-      });
+    imports: [AppModule, RouterTestingModule],
+    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+});
       fixture = TestBed.createComponent(komponente);
       fixture.detectChanges();
       TestBed.inject(HttpTestingController).expectOne(spieltyp).flush(FRAGEN);

@@ -15,7 +15,7 @@ import { GameStatisticsComponent } from './components/game-statistics/game-stati
 import { FruechteDesGeistesComponent } from './views/fruechte-des-geistes/fruechte-des-geistes.component';
 import { ApostelnComponent } from './views/aposteln/aposteln.component';
 import { SauberUnsauberComponent } from './views/sauber-unsauber/sauber-unsauber.component';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { SpielfeldComponent } from './components/spielfeld/spielfeld.component';
 import { SpielerdatenComponent } from './components/spielerdaten/spielerdaten.component';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -31,42 +31,35 @@ import { KorrekteAntwortenPipe } from './pipes/korrekte-antworten/korrekte-antwo
 import { FalscheAntwortenPipe } from './pipes/falsche-antworten/falsche-antworten.pipe';
 import { RecordViewComponent } from './views/record-view/record-view.component';
 
-@NgModule({
-  declarations: [
-    AppComponent,
-    NavigationComponent,
-    GameSelectorComponent,
-    GameStatisticsComponent,
-    FruechteDesGeistesComponent,
-    ApostelnComponent,
-    SauberUnsauberComponent,
-    SpielfeldComponent,
-    SpielerdatenComponent,
-    CountdownComponent,
-    QrFrageAnzeigeComponent,
-    ZwischensummePipe,
-    KorrekteAntwortenPipe,
-    FalscheAntwortenPipe,
-    RecordViewComponent,
-  ],
-  imports: [
-    BrowserModule,
-    AppRoutingModule,
-    BrowserAnimationsModule,
-    MatIconModule,
-    MatToolbarModule,
-    MatButtonModule,
-    MatGridListModule,
-    HttpClientModule,
-    MatFormFieldModule,
-    ReactiveFormsModule,
-    MatInputModule,
-    QRCodeModule,
-    MatSnackBarModule,
-    MatTableModule,
-    MatProgressSpinnerModule
-  ],
-  providers: [],
-  bootstrap: [AppComponent],
-})
+@NgModule({ declarations: [
+        AppComponent,
+        NavigationComponent,
+        GameSelectorComponent,
+        GameStatisticsComponent,
+        FruechteDesGeistesComponent,
+        ApostelnComponent,
+        SauberUnsauberComponent,
+        SpielfeldComponent,
+        SpielerdatenComponent,
+        CountdownComponent,
+        QrFrageAnzeigeComponent,
+        ZwischensummePipe,
+        KorrekteAntwortenPipe,
+        FalscheAntwortenPipe,
+        RecordViewComponent,
+    ],
+    bootstrap: [AppComponent], imports: [BrowserModule,
+        AppRoutingModule,
+        BrowserAnimationsModule,
+        MatIconModule,
+        MatToolbarModule,
+        MatButtonModule,
+        MatGridListModule,
+        MatFormFieldModule,
+        ReactiveFormsModule,
+        MatInputModule,
+        QRCodeModule,
+        MatSnackBarModule,
+        MatTableModule,
+        MatProgressSpinnerModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule {}
