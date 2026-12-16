@@ -10,19 +10,24 @@ import { Component } from '@angular/core';
     standalone: false
 })
 export class RecordViewComponent {
-  readonly spiele: { titel: string; typ: Spieltyp }[] = [
-    { titel: 'Плоды духа', typ: Spieltyp.FRUECHTE_DES_GEISTES },
-    { titel: 'Чистое и нечистое', typ: Spieltyp.SAUBER_UNSAUBER },
-    { titel: 'Апостолы', typ: Spieltyp.APOSTELN },
+  readonly spiele: { titel: string; typ: Spieltyp; rekorde: Record[] }[] = [
+    { titel: 'Плоды духа', typ: Spieltyp.FRUECHTE_DES_GEISTES, rekorde: [] },
+    { titel: 'Чистое и нечистое', typ: Spieltyp.SAUBER_UNSAUBER, rekorde: [] },
+    { titel: 'Апостолы', typ: Spieltyp.APOSTELN, rekorde: [] },
   ];
 
-  constructor(private recordStorage: RecordStorageService) {}
-
-  getRecordList(spieltyp: Spieltyp): Record[] {
-    return this.recordStorage.readRecords(spieltyp).slice(0, 10);
+  constructor(private recordStorage: RecordStorageService) {
+    this.ladeRekorde();
   }
 
   clearStatistics(spieltyp: Spieltyp) {
     this.recordStorage.clear(spieltyp);
+    this.ladeRekorde();
+  }
+
+  private ladeRekorde() {
+    for (const spiel of this.spiele) {
+      spiel.rekorde = this.recordStorage.readRecords(spiel.typ).slice(0, 10);
+    }
   }
 }

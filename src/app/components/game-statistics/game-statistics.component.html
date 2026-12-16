@@ -1,33 +1,39 @@
 <div class="container">
   <div class="row">
     <div class="col">
-      <table class="table" *ngIf="detailsAnzeigen">
-        <thead>
-          <tr>
-            <th scope="col">Попадание</th>
-            <th scope="col">Очки</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let treffer of spieltreffer">
-            <td
+      @if (detailsAnzeigen) {
+        <table class="table">
+          <thead>
+            <tr>
+              <th scope="col">Попадание</th>
+              <th scope="col">Очки</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (treffer of spieltreffer; track treffer) {
+              <tr>
+                <td
               [ngClass]="
                 treffer.antwortKorrekt ? 'table-success' : 'table-danger'
               "
-            >
-              {{ treffer.titel }}
-            </td>
-            <td
+                  >
+                  {{ treffer.titel }}
+                </td>
+                <td
               [ngClass]="
                 treffer.antwortKorrekt ? 'table-success' : 'table-danger'
               "
-            >
-              {{ treffer.tatsaechlicheScore }}
-              <strong *ngIf="treffer.istDupliziert">(*2)</strong>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+                  >
+                  {{ treffer.tatsaechlicheScore }}
+                  @if (treffer.istDupliziert) {
+                    <strong>(*2)</strong>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      }
     </div>
   </div>
 </div>

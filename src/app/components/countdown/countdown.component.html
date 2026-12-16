@@ -1,12 +1,14 @@
-<div class="row justify-content-md-center" *ngIf="isShown">
-  <div class="col">
-    <div class="d-flex justify-content-center mt-3">
-      <mat-progress-spinner
-        class="example-margin"
-        [mode]="'determinate'"
-        [value]="countdownPercent"
-      >
-      </mat-progress-spinner>
+@if (isShown) {
+  <div class="row justify-content-md-center">
+    <div class="col">
+      <div class="d-flex justify-content-center mt-3">
+        <mat-progress-spinner
+          class="example-margin"
+          [mode]="'determinate'"
+          [value]="countdownPercent"
+          >
+        </mat-progress-spinner>
+      </div>
     </div>
   </div>
-</div>
+}

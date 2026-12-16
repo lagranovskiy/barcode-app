@@ -1,33 +1,36 @@
 <div class="container">
-  <div class="mb-5" *ngFor="let spiel of spiele">
-    <h2 class="text-center">{{ spiel.titel }}</h2>
-    <table class="table">
-      <thead>
-        <tr>
-          <th scope="col">Место</th>
-          <th scope="col">Имя</th>
-          <th scope="col">Возраст</th>
-          <th scope="col">Очки</th>
-          <th scope="col">Дата</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let treffer of getRecordList(spiel.typ); let platz = index">
-          <td>{{ platz + 1 }}</td>
-          <td>{{ treffer.spieler.name }}</td>
-          <td>{{ treffer.spieler.alter }}</td>
-          <td>{{ treffer.punktestand }}</td>
-          <td>{{ treffer.datum | date: 'dd-MM-yyyy' }}</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <button
-      type="button"
-      class="btn btn-secondary btn-lg"
-      (click)="clearStatistics(spiel.typ)"
-    >
-      Очистить статистику
-    </button>
-  </div>
+  @for (spiel of spiele; track spiel) {
+    <div class="mb-5">
+      <h2 class="text-center">{{ spiel.titel }}</h2>
+      <table class="table">
+        <thead>
+          <tr>
+            <th scope="col">Место</th>
+            <th scope="col">Имя</th>
+            <th scope="col">Возраст</th>
+            <th scope="col">Очки</th>
+            <th scope="col">Дата</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (treffer of spiel.rekorde; track treffer; let platz = $index) {
+            <tr>
+              <td>{{ platz + 1 }}</td>
+              <td>{{ treffer.spieler.name }}</td>
+              <td>{{ treffer.spieler.alter }}</td>
+              <td>{{ treffer.punktestand }}</td>
+              <td>{{ treffer.datum | date: 'dd-MM-yyyy' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <button
+        type="button"
+        class="btn btn-secondary btn-lg"
+        (click)="clearStatistics(spiel.typ)"
+        >
+        Очистить статистику
+      </button>
+    </div>
+  }
 </div>

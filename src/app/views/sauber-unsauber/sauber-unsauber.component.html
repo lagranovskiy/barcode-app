@@ -1,18 +1,22 @@
 <div class="container text-center">
-  <app-spielerdaten
-    *ngIf="!spielerRegistriert"
-    (spielerBereit)="spielerBereit($event)"
-  ></app-spielerdaten>
+  @if (!spielerRegistriert) {
+    <app-spielerdaten
+      (spielerBereit)="spielerBereit($event)"
+    ></app-spielerdaten>
+  }
 
   <app-countdown (countdownAbgelaufen)="spielStarten()"></app-countdown>
-  <button type="button" *ngIf="spielerRegistriert && !spielLauft" class="btn btn-primary btn-lg" (click)="spielErneutStarten()">Старт</button>
+  @if (spielerRegistriert && !spielLauft) {
+    <button type="button" class="btn btn-primary btn-lg" (click)="spielErneutStarten()">Старт</button>
+  }
 
-  <app-spielfeld
-    *ngIf="spielLauft"
-    [spielfragen]="spielfragen"
-    [spielerAlter]="spieler.alter"
-    (qrcodeGetroffen)="neueTreffer($event)"
-  ></app-spielfeld>
+  @if (spielLauft) {
+    <app-spielfeld
+      [spielfragen]="spielfragen"
+      [spielerAlter]="spieler.alter"
+      (qrcodeGetroffen)="neueTreffer($event)"
+    ></app-spielfeld>
+  }
 
   <app-game-statistics
     [spieltreffer]="spieltreffer"

@@ -2,7 +2,7 @@
 
 Bibel-Quiz mit QR-Codes: Auf dem Bildschirm erscheinen neun Codes, die mit einem Scanner (Tastatur-Modus, Enter am Ende) abgeschossen werden.
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.0.2.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14 and updated to version 21.
 
 ## Development server
 

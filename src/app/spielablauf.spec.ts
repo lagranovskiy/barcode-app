@@ -84,6 +84,10 @@ SPIELE.forEach(([name, komponente, spieltyp]) => {
       const rekorde = TestBed.createComponent(RecordViewComponent);
       rekorde.detectChanges();
       expect(rekorde.nativeElement.querySelectorAll('tbody tr').length).toBe(1);
+
+      rekorde.componentInstance.clearStatistics(spieltyp);
+      rekorde.detectChanges();
+      expect(rekorde.nativeElement.querySelectorAll('tbody tr').length).toBe(0);
       fixture.destroy();
     }));
 
