@@ -77,6 +77,8 @@ h1, h2 {
   height: calc(100dvh - var(--kopf));
   background: var(--wand);
 
+  /* Im Spiel zählt jede Zeile Höhe für Wörter und Codes */
+  &:has(> app-spielfeld) > .markise { height: 30px; }
   > app-spielfeld { flex: 1; min-height: 0; }
   > app-spielerdaten { margin: auto; width: min(92vw, 30rem); }
 }

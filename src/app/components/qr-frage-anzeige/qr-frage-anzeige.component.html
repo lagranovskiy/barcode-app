@@ -1,6 +1,6 @@
 @if (codeSichtbar && aktuelleFrage) {
   <div class="ziel">
-    <div class="titel">{{ aktuelleFrage.titel }}</div>
+    <div class="titel" [style.--zeichen]="aktuelleFrage.titel.length">{{ aktuelleFrage.titel }}</div>
     <qrcode
       [qrdata]="aktuelleCode"
       [allowEmptyString]="true"

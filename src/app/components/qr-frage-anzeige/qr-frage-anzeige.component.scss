@@ -36,13 +36,21 @@
   from { transform: perspective(2000px) rotateX(-80deg); }
 }
 
+/*
+ * Das Wort muss aus der Entfernung lesbar sein: eigenes Band statt direkt am
+ * QR-Muster, und so groß, wie es die Breite erlaubt. Gelb ist hell genug, um
+ * die Ruhezone des QR-Codes nicht zu stören.
+ */
 .titel {
   grid-column: 1 / -1;
-  padding: 2.5cqh 3cqw 0;
+  display: grid;
+  place-items: center;
+  height: 29cqh;
   font-weight: 700;
-  font-size: min(12cqh, 7cqw);
-  line-height: 1.15;
-  text-align: center;
+  font-size: min(23cqh, calc(94cqw / (var(--zeichen) * 0.68)));
+  line-height: 1;
+  white-space: nowrap;
+  background: #ffd766;
 }
 
 qrcode {
@@ -51,15 +59,15 @@ qrcode {
   line-height: 0;
 
   ::ng-deep canvas {
-    width: min(80cqh, 66cqw) !important;
-    height: min(80cqh, 66cqw) !important;
+    width: min(68cqh, 66cqw) !important;
+    height: min(68cqh, 66cqw) !important;
   }
 }
 
 .punkte {
   justify-self: center;
   font-weight: 800;
-  font-size: min(15cqh, 8cqw);
+  font-size: min(14cqh, 8cqw);
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
   text-align: center;
