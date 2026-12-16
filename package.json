@@ -22,7 +22,6 @@
     "angularx-qrcode": "^21.0.5",
     "bootstrap": "^5.1.3",
     "express": "^4.18.1",
-    "random-seedable": "^1.0.8",
     "rxjs": "~7.5.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.1"

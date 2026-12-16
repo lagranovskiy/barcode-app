@@ -120,6 +120,12 @@
     "typ": "EIGENSCHAFT"
   },
   {
+    "titel": "Matthias",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
     "titel": "Eduard",
     "score": 100,
     "korrekt": false,
