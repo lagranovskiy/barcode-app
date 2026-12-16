@@ -30,6 +30,13 @@ export interface Texte {
   alter: string;
   datum: string;
   statistikLeeren: string;
+  einstellungen: string;
+  maxVerlaengerung: string;
+  /** Beschriftung je Stufe, passend zu VERLAENGERUNGEN */
+  verlaengerungen: string[];
+  verlaengerungHilfe: string;
+  verlaengerungUnbegrenztHilfe: string;
+  einstellungenGeltung: string;
 }
 
 export const TEXTE: { [sprache in Sprache]: Texte } = {
@@ -76,6 +83,14 @@ export const TEXTE: { [sprache in Sprache]: Texte } = {
     alter: 'Возраст',
     datum: 'Дата',
     statistikLeeren: 'Очистить статистику',
+    einstellungen: 'Настройки',
+    maxVerlaengerung: 'Максимальное продление игры',
+    verlaengerungen: ['1 минута', '2 минуты', '3 минуты', '4 минуты', 'Без ограничений'],
+    verlaengerungHilfe:
+      'Столько времени можно всего добавить к игре кодами «Дополнительное время». Потом эти коды больше не появляются, и игра идёт до конца.',
+    verlaengerungUnbegrenztHilfe:
+      'Коды «Дополнительное время» появляются всегда. Игра может длиться сколько угодно.',
+    einstellungenGeltung: 'Действует для всех игр в этом браузере, начиная со следующей игры.',
   },
   de: {
     spiele: {
@@ -120,5 +135,13 @@ export const TEXTE: { [sprache in Sprache]: Texte } = {
     alter: 'Alter',
     datum: 'Datum',
     statistikLeeren: 'Statistik leeren',
+    einstellungen: 'Einstellungen',
+    maxVerlaengerung: 'Maximale Spielverlängerung',
+    verlaengerungen: ['1 Minute', '2 Minuten', '3 Minuten', '4 Minuten', 'Unbegrenzt'],
+    verlaengerungHilfe:
+      'So viel Zeit kann „Extra Zeit“ ein Spiel insgesamt verlängern. Danach erscheinen diese Codes nicht mehr, und das Spiel läuft aus.',
+    verlaengerungUnbegrenztHilfe:
+      '„Extra Zeit“ erscheint immer wieder. Ein Spiel kann beliebig lange dauern.',
+    einstellungenGeltung: 'Gilt für alle Spiele in diesem Browser, ab dem nächsten Spiel.',
   },
 };

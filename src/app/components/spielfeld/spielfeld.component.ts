@@ -1,3 +1,5 @@
+import { EinstellungenService } from 'src/app/services/einstellungen/einstellungen.service';
+import { Treffertyp } from 'src/app/model/treffertyp.enum';
 import { Spieltreffer } from './../../model/spieltreffer.class';
 import { QrFrageAnzeigeComponent } from './../qr-frage-anzeige/qr-frage-anzeige.component';
 import { Fragenstapel } from './../../model/fragenstapel.class';
@@ -34,6 +36,11 @@ export class SpielfeldComponent implements OnInit {
 
   aktuellerQrCode: string = '';
 
+  /** Sekunden, um die sich das laufende Spiel noch verlängern darf */
+  private restVerlaengerung = 0;
+
+  constructor(private einstellungen: EinstellungenService) {}
+
   shoot(shootCode: any) {
     this.qrFelder.forEach((feld) => feld.shoot(shootCode));
   }
@@ -50,9 +57,20 @@ export class SpielfeldComponent implements OnInit {
     }
   }
 
+  /** Verbucht gewonnene Extra Zeit und liefert die Sekunden, die davon noch erlaubt sind. */
+  verlaengere(sekunden: number): number {
+    const erlaubt = Math.min(sekunden, this.restVerlaengerung);
+    this.restVerlaengerung -= erlaubt;
+    return erlaubt;
+  }
+
   start() {
+    this.restVerlaengerung = this.einstellungen.maxVerlaengerung * 60;
     this.aktuellerQrCode = '';
-    const fragenstapel = new Fragenstapel(this.spielfragen);
+    const fragenstapel = new Fragenstapel(
+      this.spielfragen,
+      (frage) => frage.typ !== Treffertyp.ZUSATZZEIT || frage.score <= this.restVerlaengerung
+    );
     this.qrFelder.forEach((feld) => feld.start(fragenstapel));
   }
 

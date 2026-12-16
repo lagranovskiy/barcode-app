@@ -3,7 +3,11 @@ import { ComponentFixture, fakeAsync, TestBed, tick } from '@angular/core/testin
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 import { AppModule } from './app.module';
+import { Spieltreffer } from './model/spieltreffer.class';
+import { Treffertyp } from './model/treffertyp.enum';
+import { EinstellungenService, Verlaengerung } from './services/einstellungen/einstellungen.service';
 import { Spieltyp } from './model/spieltyp.enum';
+import { Spielfrage } from './model/spielfrage.interface';
 import { ApostelnComponent } from './views/aposteln/aposteln.component';
 import { FruechteDesGeistesComponent } from './views/fruechte-des-geistes/fruechte-des-geistes.component';
 import { RecordViewComponent } from './views/record-view/record-view.component';
@@ -47,7 +51,10 @@ SPIELE.forEach(([name, komponente, spieltyp]) => {
       TestBed.inject(HttpTestingController).expectOne(spieltyp).flush(FRAGEN);
     });
 
-    afterEach(() => localStorage.removeItem(spieltyp));
+    afterEach(() => {
+      localStorage.removeItem(spieltyp);
+      localStorage.removeItem('maxVerlaengerung');
+    });
 
     function starteSpiel() {
       fixture.componentInstance.spielerBereit({ name: 'Test', alter: 12 });
@@ -91,6 +98,61 @@ SPIELE.forEach(([name, komponente, spieltyp]) => {
       rekorde.componentInstance.clearStatistics(spieltyp);
       rekorde.detectChanges();
       expect(rekorde.nativeElement.querySelectorAll('tbody tr').length).toBe(0);
+      fixture.destroy();
+    }));
+
+    function extraZeit(sekunden: number) {
+      const treffer = new Spieltreffer();
+      treffer.typ = Treffertyp.ZUSATZZEIT;
+      treffer.antwortKorrekt = true;
+      treffer.tatsaechlicheScore = sekunden;
+      fixture.componentInstance.neueTreffer(treffer);
+    }
+
+    /** Spielt eine Minute weiter und zählt, wie oft Extra Zeit zu sehen war. */
+    function extraZeitGesehen(): number {
+      let gesehen = 0;
+      for (let sekunde = 0; sekunde < 60; sekunde++) {
+        tick(1000);
+        gesehen += [...fixture.componentInstance.spielfeldComponent.qrFelder].filter(
+          (f) => f.aktuelleFrage?.typ === Treffertyp.ZUSATZZEIT
+        ).length;
+      }
+      return gesehen;
+    }
+
+    function starteMitGrenze(minuten: Verlaengerung) {
+      TestBed.inject(EinstellungenService).maxVerlaengerung = minuten;
+      fixture.componentInstance.spielfragen = [
+        ...(FRAGEN as Spielfrage[]),
+        { titel: 'Extra Zeit', score: 10, korrekt: true, typ: Treffertyp.ZUSATZZEIT },
+      ];
+      starteSpiel();
+    }
+
+    it('zeigt nach der erlaubten Verlängerung keine Extra Zeit mehr und läuft aus', fakeAsync(() => {
+      starteMitGrenze(1);
+      const spiel = fixture.componentInstance;
+      const vorher = spiel.spielzeit;
+      extraZeit(50);
+      extraZeit(50); // davon sind nur noch 10 Sekunden erlaubt
+      tick(0);
+      expect(spiel.spielzeit).toBeGreaterThanOrEqual(vorher + 60 - 2);
+      expect(spiel.spielzeit).toBeLessThanOrEqual(vorher + 60);
+
+      tick(15000); // ein schon sichtbarer Code ist jetzt weg
+      expect(extraZeitGesehen()).toBe(0);
+      tick(60000);
+      expect(spiel.spielLauft).toBeFalse();
+      fixture.destroy();
+    }));
+
+    it('zeigt ohne Grenze weiter Extra Zeit', fakeAsync(() => {
+      starteMitGrenze(Infinity);
+      extraZeit(600);
+      tick(15000);
+      expect(extraZeitGesehen()).toBeGreaterThan(0);
+      expect(fixture.componentInstance.spielzeit).toBeGreaterThan(500);
       fixture.destroy();
     }));
 

@@ -116,7 +116,7 @@ export class FruechteDesGeistesComponent implements OnInit, OnDestroy {
       case Treffertyp.EIGENSCHAFT:
         break;
       case Treffertyp.ZUSATZZEIT:
-        this.spielzeit = this.spielzeit + treffer.tatsaechlicheScore;
+        this.spielzeit += this.spielfeldComponent.verlaengere(treffer.tatsaechlicheScore);
         this.spielzeitEinstellen();
         break;
       case Treffertyp.DOPPELTE_SCORE:

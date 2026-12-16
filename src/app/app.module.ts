@@ -1,3 +1,4 @@
+import { EinstellungenComponent } from './views/einstellungen/einstellungen.component';
 import { ExplosionComponent } from './components/explosion/explosion.component';
 import { NgModule, Component } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
@@ -39,6 +40,7 @@ import { RecordViewComponent } from './views/record-view/record-view.component';
         KorrekteAntwortenPipe,
         FalscheAntwortenPipe,
         RecordViewComponent,
+        EinstellungenComponent,
     ],
     bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,

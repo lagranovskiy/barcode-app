@@ -1,3 +1,4 @@
+import { EinstellungenComponent } from './views/einstellungen/einstellungen.component';
 import { RecordViewComponent } from './views/record-view/record-view.component';
 import { SauberUnsauberComponent } from './views/sauber-unsauber/sauber-unsauber.component';
 import { FruechteDesGeistesComponent } from './views/fruechte-des-geistes/fruechte-des-geistes.component';
@@ -12,6 +13,7 @@ const routes: Routes = [
   { path: 'sauber-unsauber', component: SauberUnsauberComponent },
   { path: 'aposteln', component: ApostelnComponent },
   { path: 'rekorde', component: RecordViewComponent },
+  { path: 'einstellungen', component: EinstellungenComponent },
   { path: '**', component: GameSelectorComponent },
 ];
 
