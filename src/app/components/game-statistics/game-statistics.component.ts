@@ -3,9 +3,10 @@ import { Spieltreffer } from './../../model/spieltreffer.class';
 import { Component, Input, OnInit } from '@angular/core';
 
 @Component({
-  selector: 'app-game-statistics',
-  templateUrl: './game-statistics.component.html',
-  styleUrls: ['./game-statistics.component.scss'],
+    selector: 'app-game-statistics',
+    templateUrl: './game-statistics.component.html',
+    styleUrls: ['./game-statistics.component.scss'],
+    standalone: false
 })
 export class GameStatisticsComponent implements OnInit {
   @Input()

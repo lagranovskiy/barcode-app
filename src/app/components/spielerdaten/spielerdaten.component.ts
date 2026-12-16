@@ -3,9 +3,10 @@ import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-spielerdaten',
-  templateUrl: './spielerdaten.component.html',
-  styleUrls: ['./spielerdaten.component.scss'],
+    selector: 'app-spielerdaten',
+    templateUrl: './spielerdaten.component.html',
+    styleUrls: ['./spielerdaten.component.scss'],
+    standalone: false
 })
 export class SpielerdatenComponent implements OnInit {
   @Output()

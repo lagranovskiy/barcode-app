@@ -25,7 +25,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CountdownComponent } from './components/countdown/countdown.component';
 import { QrFrageAnzeigeComponent } from './components/qr-frage-anzeige/qr-frage-anzeige.component';
-import { QRCodeModule } from 'angularx-qrcode';
+import { QRCodeComponent } from 'angularx-qrcode';
 import { ZwischensummePipe } from './pipes/zwischensumme/zwischensumme.pipe';
 import { KorrekteAntwortenPipe } from './pipes/korrekte-antworten/korrekte-antworten.pipe';
 import { FalscheAntwortenPipe } from './pipes/falsche-antworten/falsche-antworten.pipe';
@@ -58,7 +58,7 @@ import { RecordViewComponent } from './views/record-view/record-view.component';
         MatFormFieldModule,
         ReactiveFormsModule,
         MatInputModule,
-        QRCodeModule,
+        QRCodeComponent,
         MatSnackBarModule,
         MatTableModule,
         MatProgressSpinnerModule], providers: [provideHttpClient(withInterceptorsFromDi())] })

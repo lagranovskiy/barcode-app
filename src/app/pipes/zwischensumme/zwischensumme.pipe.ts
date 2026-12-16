@@ -2,8 +2,9 @@ import { Spieltreffer } from './../../model/spieltreffer.class';
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'zwischensumme',
-  pure: false,
+    name: 'zwischensumme',
+    pure: false,
+    standalone: false
 })
 export class ZwischensummePipe implements PipeTransform {
   transform(spieltreffer: Spieltreffer[]): number {

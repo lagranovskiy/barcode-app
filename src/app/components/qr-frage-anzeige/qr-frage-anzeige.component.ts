@@ -17,9 +17,10 @@ import { Treffertyp } from 'src/app/model/treffertyp.enum';
 import { XORShift } from 'random-seedable';
 
 @Component({
-  selector: 'app-qr-frage-anzeige',
-  templateUrl: './qr-frage-anzeige.component.html',
-  styleUrls: ['./qr-frage-anzeige.component.scss'],
+    selector: 'app-qr-frage-anzeige',
+    templateUrl: './qr-frage-anzeige.component.html',
+    styleUrls: ['./qr-frage-anzeige.component.scss'],
+    standalone: false
 })
 export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
   @Input()

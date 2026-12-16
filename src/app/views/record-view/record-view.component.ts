@@ -4,9 +4,10 @@ import { Record } from '../../model/record.class';
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-record-view',
-  templateUrl: './record-view.component.html',
-  styleUrls: ['./record-view.component.scss'],
+    selector: 'app-record-view',
+    templateUrl: './record-view.component.html',
+    styleUrls: ['./record-view.component.scss'],
+    standalone: false
 })
 export class RecordViewComponent {
   readonly spiele: { titel: string; typ: Spieltyp }[] = [

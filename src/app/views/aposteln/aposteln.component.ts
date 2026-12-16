@@ -13,9 +13,10 @@ import { Subject, Subscription, takeUntil } from 'rxjs';
 import { Treffertyp } from 'src/app/model/treffertyp.enum';
 
 @Component({
-  selector: 'app-aposteln',
-  templateUrl: './aposteln.component.html',
-  styleUrls: ['./aposteln.component.scss'],
+    selector: 'app-aposteln',
+    templateUrl: './aposteln.component.html',
+    styleUrls: ['./aposteln.component.scss'],
+    standalone: false
 })
 export class ApostelnComponent implements OnInit, OnDestroy {
   private readonly SPIELZEIT = 30;

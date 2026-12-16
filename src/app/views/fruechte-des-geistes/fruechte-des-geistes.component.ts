@@ -13,9 +13,10 @@ import { Subject, Subscription, takeUntil } from 'rxjs';
 import { Treffertyp } from 'src/app/model/treffertyp.enum';
 
 @Component({
-  selector: 'app-fruechte-des-geistes',
-  templateUrl: './fruechte-des-geistes.component.html',
-  styleUrls: ['./fruechte-des-geistes.component.scss'],
+    selector: 'app-fruechte-des-geistes',
+    templateUrl: './fruechte-des-geistes.component.html',
+    styleUrls: ['./fruechte-des-geistes.component.scss'],
+    standalone: false
 })
 export class FruechteDesGeistesComponent implements OnInit, OnDestroy {
   private readonly SPIELZEIT = 30;

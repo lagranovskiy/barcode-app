@@ -13,12 +13,13 @@ import {
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
-  selector: 'app-spielfeld',
-  templateUrl: './spielfeld.component.html',
-  styleUrls: ['./spielfeld.component.scss'],
-  host: {
-    '(document:keydown)': 'handleKeyboardEvent($event)',
-  },
+    selector: 'app-spielfeld',
+    templateUrl: './spielfeld.component.html',
+    styleUrls: ['./spielfeld.component.scss'],
+    host: {
+        '(document:keydown)': 'handleKeyboardEvent($event)',
+    },
+    standalone: false
 })
 export class SpielfeldComponent implements OnInit {
   @Input()

@@ -12,9 +12,10 @@ import { Spieltyp } from 'src/app/model/spieltyp.enum';
 import { Subject, Subscription, takeUntil } from 'rxjs';
 import { Treffertyp } from 'src/app/model/treffertyp.enum';
 @Component({
-  selector: 'app-sauber-unsauber',
-  templateUrl: './sauber-unsauber.component.html',
-  styleUrls: ['./sauber-unsauber.component.scss']
+    selector: 'app-sauber-unsauber',
+    templateUrl: './sauber-unsauber.component.html',
+    styleUrls: ['./sauber-unsauber.component.scss'],
+    standalone: false
 })
 export class SauberUnsauberComponent implements OnInit, OnDestroy {
 
