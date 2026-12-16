@@ -5,6 +5,7 @@
     "ng": "ng",
     "start": "node server.js",
     "build": "ng build",
+    "paket": "ng build --base-href ./ && cd dist/barcode-app && rm -f ../barcode-app.zip && zip -qr ../barcode-app.zip .",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },

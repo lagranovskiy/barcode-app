@@ -16,7 +16,10 @@ const routes: Routes = [
 ];
 
 @NgModule({
-  imports: [RouterModule.forRoot(routes)],
+  imports: [
+    // Adressen wie /#/aposteln funktionieren auf jedem Webspace ohne Server-Regeln
+    RouterModule.forRoot(routes, { useHash: true }),
+  ],
   exports: [RouterModule],
 })
 export class AppRoutingModule {}
