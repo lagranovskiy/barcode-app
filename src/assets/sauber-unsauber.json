@@ -72,13 +72,13 @@
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Помощь по дому",
+    "titel": "Помочь дома",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Учеба",
+    "titel": "Хорошо учиться",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
@@ -126,7 +126,7 @@
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Христианские фильмы",
+    "titel": "Фильмы",
     "score": 70,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
@@ -187,6 +187,18 @@
   },
   {
     "titel": "Воскресная школа",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Прославить Бога",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Рассказать стих",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
@@ -362,6 +374,12 @@
   {
     "titel": "Ссора",
     "score": 130,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Сидеть в телефоне",
+    "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },

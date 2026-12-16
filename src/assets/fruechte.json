@@ -150,12 +150,6 @@
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Послушание",
-    "score": 120,
-    "korrekt": true,
-    "typ": "EIGENSCHAFT"
-  },
-  {
     "titel": "Радость",
     "score": 100,
     "korrekt": true,
@@ -204,12 +198,6 @@
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Доброта",
-    "score": 50,
-    "korrekt": true,
-    "typ": "EIGENSCHAFT"
-  },
-  {
     "titel": "Радость",
     "score": 100,
     "korrekt": true,
@@ -253,12 +241,6 @@
   },
   {
     "titel": "Долготерпение",
-    "score": 100,
-    "korrekt": true,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Терпение",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
