@@ -1,32 +1,18 @@
-import { timer, Observable, Subject, takeUntil } from 'rxjs';
+import { map, Observable, take, timer } from 'rxjs';
 import { Injectable } from '@angular/core';
 
 @Injectable({
   providedIn: 'root',
 })
 export class TimerService {
-  constructor() {}
-
+  /**
+   * Zählt ab sofort von dauer - 1 bis 0 herunter und endet dann.
+   * Wer sich abmeldet, hält den Countdown damit an.
+   */
   erstelleCountdown(dauer: number, period: number): Observable<number> {
-    var countdownTime = dauer;
-    var ngUnsubscribe = new Subject();
-    var hearbeatSubject = new Subject<number>();
-
-    timer(0, period)
-      .pipe(takeUntil(ngUnsubscribe))
-      .subscribe(() => {
-        if (countdownTime > 0) {
-          countdownTime--;
-          hearbeatSubject.next(countdownTime);
-
-          if (countdownTime === 0) {
-            hearbeatSubject.complete();
-            ngUnsubscribe.next(true);
-            ngUnsubscribe.complete();
-          }
-        }
-      });
-
-    return hearbeatSubject.asObservable();
+    return timer(0, period).pipe(
+      take(dauer),
+      map((vergangen) => dauer - 1 - vergangen)
+    );
   }
 }

@@ -1,5 +1,5 @@
 import { TimerService } from './../../services/timer/timer.service';
-import { BehaviorSubject, Subject, take, takeUntil, timer } from 'rxjs';
+import { Subscription } from 'rxjs';
 import {
   Component,
   Input,
@@ -22,6 +22,8 @@ export class CountdownComponent implements OnInit, OnDestroy {
   countdownPercent: number = 100;
   isShown: boolean = false;
 
+  private countdownSubscription: Subscription | undefined;
+
   constructor(private timerService: TimerService) {}
 
   ngOnInit(): void {}
@@ -30,7 +32,8 @@ export class CountdownComponent implements OnInit, OnDestroy {
     this.countdownTime = seconds;
     this.isShown = true;
 
-    this.timerService
+    this.countdownSubscription?.unsubscribe();
+    this.countdownSubscription = this.timerService
       .erstelleCountdown(seconds, 1000)
       .subscribe({
         next: (countdown) => {
@@ -46,6 +49,6 @@ export class CountdownComponent implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-
+    this.countdownSubscription?.unsubscribe();
   }
 }

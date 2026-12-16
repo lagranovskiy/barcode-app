@@ -1,6 +1,7 @@
 function requireHTTPS(req, res, next) {
-  // The 'x-forwarded-proto' check is for Heroku
-  if (!req.secure && req.get('x-forwarded-proto') !== 'https') {
+  // Heroku setzt 'x-forwarded-proto'. Lokal fehlt der Header, dort bleibt es bei http.
+  const proto = req.get('x-forwarded-proto');
+  if (proto && proto !== 'https') {
       return res.redirect('https://' + req.get('host') + req.url);
   }
   next();

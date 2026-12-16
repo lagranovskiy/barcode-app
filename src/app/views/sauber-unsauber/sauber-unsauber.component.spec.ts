@@ -1,4 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { HttpClientTestingModule } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { AppModule } from 'src/app/app.module';
 
 import { SauberUnsauberComponent } from './sauber-unsauber.component';
 
@@ -8,7 +11,7 @@ describe('SauberUnsauberComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SauberUnsauberComponent ]
+      imports: [AppModule, HttpClientTestingModule, RouterTestingModule],
     })
     .compileComponents();
 

@@ -1,5 +1,6 @@
 import { Spieltreffer } from './../../model/spieltreffer.class';
 import { QrFrageAnzeigeComponent } from './../qr-frage-anzeige/qr-frage-anzeige.component';
+import { Fragenstapel } from './../../model/fragenstapel.class';
 import { Spielfrage } from './../../model/spielfrage.interface';
 import {
   Component,
@@ -9,7 +10,6 @@ import {
   EventEmitter,
   ViewChildren,
 } from '@angular/core';
-import { _isNumberValue } from '@angular/cdk/coercion';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
@@ -50,17 +50,19 @@ export class SpielfeldComponent implements OnInit {
   }
 
   handleKeyboardEvent(event: KeyboardEvent) {
-    console.log(event);
-    if (event.code === 'Enter') {
+    if (event.key === 'Enter') {
       this.shoot(this.aktuellerQrCode);
       this.aktuellerQrCode = '';
-    } else {
+    } else if (event.key.length === 1) {
+      // Tasten wie Shift gehören nicht zum Code
       this.aktuellerQrCode += event.key;
     }
   }
 
   start() {
-    this.qrFelder.forEach((feld) => feld.start());
+    this.aktuellerQrCode = '';
+    const fragenstapel = new Fragenstapel(this.spielfragen);
+    this.qrFelder.forEach((feld) => feld.start(fragenstapel));
   }
 
   stop() {

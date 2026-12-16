@@ -1,83 +1,33 @@
 <div class="container">
-  <div class="row text-center">
-    <h2>Плоды духа</h2>
-  </div>
-  <div class="row">
-    <div class="col">
-      <table class="table">
-        <thead>
-          <tr>
-            <th scope="col">Место</th>
-            <th scope="col">Имя</th>
-            <th scope="col">Возвраст</th>
-            <th scope="col">Очки</th>
-            <th scope="col">Дата</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let treffer of getRecordList('FRUECHTE_DES_GEISTES'); let indexOfelement = index">
-            <td>{{ indexOfelement + 1 }}</td>
-            <td>
-              {{ treffer.spieler.name }}
-            </td>
-            <td>
-              {{ treffer.spieler.alter }}
-            </td>
-            <td>
-              {{ treffer.punktestand }}
-            </td>
-            <td>
-              {{ treffer.datum | date: 'dd-MM-yyyy' }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
+  <div class="mb-5" *ngFor="let spiel of spiele">
+    <h2 class="text-center">{{ spiel.titel }}</h2>
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">Место</th>
+          <th scope="col">Имя</th>
+          <th scope="col">Возраст</th>
+          <th scope="col">Очки</th>
+          <th scope="col">Дата</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let treffer of getRecordList(spiel.typ); let platz = index">
+          <td>{{ platz + 1 }}</td>
+          <td>{{ treffer.spieler.name }}</td>
+          <td>{{ treffer.spieler.alter }}</td>
+          <td>{{ treffer.punktestand }}</td>
+          <td>{{ treffer.datum | date: 'dd-MM-yyyy' }}</td>
+        </tr>
+      </tbody>
+    </table>
 
-      <button type="button" class="btn btn-secondary btn-lg" (click)="clearStatistics('FRUECHTE_DES_GEISTES')">Очистить статистику</button>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col"></div>
-  </div>
-  <div class="row text-center">
-    <h2>Чистое нечистое</h2>
-  </div>
-  <div class="row">
-    <div class="col">
-      <h2>Чистое нечистое</h2>
-      <table class="table">
-        <thead>
-          <tr>
-            <th scope="col">Место</th>
-            <th scope="col">Имя</th>
-            <th scope="col">Возвраст</th>
-            <th scope="col">Очки</th>
-            <th scope="col">Дата</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let treffer of getRecordList('SAUBER_UNSAUBER'); let indexOfelement = index">
-            <td>{{ indexOfelement + 1 }}</td>
-            <td>
-              {{ treffer.spieler.name }}
-            </td>
-            <td>
-              {{ treffer.spieler.alter }}
-            </td>
-            <td>
-              {{ treffer.punktestand }}
-            </td>
-            <td>
-              {{ treffer.datum | date: 'dd-MM-yyyy' }}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-
-      <button type="button" class="btn btn-secondary btn-lg" (click)="clearStatistics('SAUBER_UNSAUBER')">Очистить статистику</button>
-    </div>
-  </div>
-  <div class="row">
-    <div class="col"></div>
+    <button
+      type="button"
+      class="btn btn-secondary btn-lg"
+      (click)="clearStatistics(spiel.typ)"
+    >
+      Очистить статистику
+    </button>
   </div>
 </div>
