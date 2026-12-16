@@ -1,6 +1,10 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { AppModule } from 'src/app/app.module';
 
 import { QrFrageAnzeigeComponent } from './qr-frage-anzeige.component';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 
 describe('QrFrageAnzeigeComponent', () => {
   let component: QrFrageAnzeigeComponent;
@@ -8,8 +12,9 @@ describe('QrFrageAnzeigeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ QrFrageAnzeigeComponent ]
-    })
+    imports: [AppModule, RouterTestingModule],
+    providers: [provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+})
     .compileComponents();
 
     fixture = TestBed.createComponent(QrFrageAnzeigeComponent);

@@ -1,6 +1,10 @@
 # BarcodeApp
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14.0.2.
+Bibel-Quiz mit QR-Codes: Auf dem Bildschirm erscheinen neun Codes, die mit einem Scanner (Tastatur-Modus, Enter am Ende) abgeschossen werden.
+
+Die App gibt es auf Russisch und Deutsch, umschaltbar oben rechts. Die Fragen liegen in `src/assets/*.json` (Russisch) und `src/assets/de/*.json` (Deutsch), die übrigen Texte in `src/app/services/sprache/texte.ts`.
+
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 14 and updated to version 21.
 
 ## Development server
 
@@ -13,6 +17,8 @@ Run `ng generate component component-name` to generate a new component. You can 
 ## Build
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+
+To serve the build locally run `npm start` and open `http://localhost:8080/`.
 
 ## Running unit tests
 

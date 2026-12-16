@@ -1,0 +1,49 @@
+main {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 5vh, 3.5rem) clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+h1 {
+  margin-bottom: clamp(1.25rem, 4vh, 2.5rem);
+  font-size: clamp(2.2rem, 5vw, 3.75rem);
+  font-weight: 900;
+}
+
+.buden {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Die Markise steht über die Bude hinaus und hängt vor dem Bild */
+.markise {
+  position: relative;
+  z-index: 1;
+  margin: 0 -10px -18px;
+  border-radius: 8px 8px 0 0;
+}
+
+img {
+  width: 100%;
+  aspect-ratio: 448 / 240;
+  object-fit: cover;
+}
+
+.theke {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4rem 1.4rem 1.7rem;
+  background: #fff;
+  border-bottom: 10px solid var(--bude);
+
+  h2 { font-size: 1.5rem; }
+  p { flex: 1; margin: 0.25rem 0 1.4rem; line-height: 1.5; }
+}

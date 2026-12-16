@@ -1,3 +1,4 @@
+import { SpracheService } from 'src/app/services/sprache/sprache.service';
 import { Record } from './../../model/record.class';
 import { RecordStorageService } from './../../services/record-storage/record-storage.service';
 import { TimerService } from './../../services/timer/timer.service';
@@ -13,15 +14,16 @@ import { Subject, Subscription, takeUntil } from 'rxjs';
 import { Treffertyp } from 'src/app/model/treffertyp.enum';
 
 @Component({
-  selector: 'app-fruechte-des-geistes',
-  templateUrl: './fruechte-des-geistes.component.html',
-  styleUrls: ['./fruechte-des-geistes.component.scss'],
+    selector: 'app-fruechte-des-geistes',
+    templateUrl: './fruechte-des-geistes.component.html',
+    styleUrls: ['./fruechte-des-geistes.component.scss'],
+    standalone: false
 })
 export class FruechteDesGeistesComponent implements OnInit, OnDestroy {
   private readonly SPIELZEIT = 30;
   private readonly ngUnsubscribe = new Subject();
-  private readonly spielzeitUnsubscribe = new Subject();
-  private spielzeitSubscribtion: Subscription | undefined;
+  private spielzeitSubscription: Subscription | undefined;
+  private doppelscoreSubscription: Subscription | undefined;
 
   spielfragen: Spielfrage[] = [];
   spieltreffer: Spieltreffer[] = [];
@@ -40,7 +42,8 @@ export class FruechteDesGeistesComponent implements OnInit, OnDestroy {
   constructor(
     private fragenEinleseService: FragenEinleseService,
     private timerService: TimerService,
-    private recordStorage: RecordStorageService
+    private recordStorage: RecordStorageService,
+    readonly sprache: SpracheService
   ) {}
 
   ngOnInit(): void {
@@ -86,6 +89,7 @@ export class FruechteDesGeistesComponent implements OnInit, OnDestroy {
   spielBeenden() {
     this.spielfeldComponent.stop();
     this.spielLauft = false;
+    this.doppelscoreBeenden();
     this.ergebnisSpeichern();
   }
 
@@ -117,7 +121,8 @@ export class FruechteDesGeistesComponent implements OnInit, OnDestroy {
         break;
       case Treffertyp.DOPPELTE_SCORE:
         this.doppelscoreMode = true;
-        this.timerService
+        this.doppelscoreSubscription?.unsubscribe();
+        this.doppelscoreSubscription = this.timerService
           .erstelleCountdown(treffer.tatsaechlicheScore, 1000)
           .subscribe({
             complete: () => {
@@ -128,17 +133,15 @@ export class FruechteDesGeistesComponent implements OnInit, OnDestroy {
     }
   }
 
+  private doppelscoreBeenden() {
+    this.doppelscoreSubscription?.unsubscribe();
+    this.doppelscoreMode = false;
+  }
+
   private spielzeitEinstellen() {
-    if (this.spielzeitSubscribtion) {
-      this.spielzeitSubscribtion?.unsubscribe();
-    }
-
-    this.spielzeitUnsubscribe.next(true);
-    this.spielzeitUnsubscribe.complete();
-
-    this.spielzeitSubscribtion = this.timerService
+    this.spielzeitSubscription?.unsubscribe();
+    this.spielzeitSubscription = this.timerService
       .erstelleCountdown(this.spielzeit, 1000)
-      .pipe(takeUntil(this.spielzeitUnsubscribe))
       .subscribe({
         next: (countdown) => (this.spielzeit = countdown),
         complete: () => {
@@ -150,5 +153,8 @@ export class FruechteDesGeistesComponent implements OnInit, OnDestroy {
   ngOnDestroy(): void {
     this.ngUnsubscribe.next(true);
     this.ngUnsubscribe.complete();
+    // Ein verlassenes Spiel darf nicht weiterlaufen und keinen Rekord speichern
+    this.spielzeitSubscription?.unsubscribe();
+    this.doppelscoreBeenden();
   }
 }

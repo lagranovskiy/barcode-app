@@ -1,23 +1,27 @@
-<div class="container text-center">
-  <app-spielerdaten
-    *ngIf="!spielerRegistriert"
-    (spielerBereit)="spielerBereit($event)"
-  ></app-spielerdaten>
+<main class="bude bude-fruechte">
+  <div class="markise"></div>
+
+  @if (!spielerRegistriert) {
+    <app-spielerdaten (spielerBereit)="spielerBereit($event)"></app-spielerdaten>
+  }
 
   <app-countdown (countdownAbgelaufen)="spielStarten()"></app-countdown>
-  <button type="button" *ngIf="spielerRegistriert && !spielLauft" class="btn btn-primary btn-lg" (click)="spielErneutStarten()">Старт</button>
 
-  <app-spielfeld
-    *ngIf="spielLauft"
-    [spielfragen]="spielfragen"
-    [spielerAlter]="spieler.alter"
-    (qrcodeGetroffen)="neueTreffer($event)"
-  ></app-spielfeld>
+  @if (spielLauft) {
+    <app-spielfeld
+      [spielfragen]="spielfragen"
+      [spielerAlter]="spieler.alter"
+      (qrcodeGetroffen)="neueTreffer($event)"
+    ></app-spielfeld>
+  }
 
-  <app-game-statistics
-    [spieltreffer]="spieltreffer"
-    [spielzeit]="spielzeit"
-    [detailsAnzeigen]="spielerRegistriert && !spielLauft"
-  ></app-game-statistics>
-
-</div>
+  @if (spielerRegistriert) {
+    <app-game-statistics
+      [spieltreffer]="spieltreffer"
+      [spielzeit]="spielzeit"
+      [detailsAnzeigen]="!spielLauft"
+    >
+      <button type="button" class="knopf" (click)="spielErneutStarten()">{{ sprache.texte.nochmal }}</button>
+    </app-game-statistics>
+  }
+</main>

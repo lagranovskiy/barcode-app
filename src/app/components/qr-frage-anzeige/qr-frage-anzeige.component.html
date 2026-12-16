@@ -1,27 +1,24 @@
-<div *ngIf="codeSichtbar">
-  <div class="row">
-    <div class="col text-center">
-      <div class="fs-3 lh-1">
-        <mark
-          ><strong>{{ aktuelleFrage?.titel }}</strong></mark
-        >
-      </div>
-    </div>
+@if (codeSichtbar && aktuelleFrage) {
+  <div class="ziel">
+    <div class="titel" [style.--zeichen]="aktuelleFrage.titel.length">{{ aktuelleFrage.titel }}</div>
+    <qrcode
+      [qrdata]="aktuelleCode"
+      [allowEmptyString]="true"
+      [width]="360"
+      [margin]="1"
+      [errorCorrectionLevel]="'H'"
+      [imageSrc]="aktuelleIcon"
+      [imageWidth]="80"
+      [imageHeight]="80"
+    ></qrcode>
+    <div class="punkte">{{ punkteText(aktuelleFrage.typ, aktuelleScore) }}</div>
   </div>
-  <div class="row">
-    <div class="col text-center">
-      <qrcode
-        [qrdata]="aktuelleCode"
-        [allowEmptyString]="true"
-        [width]="180"
-        [errorCorrectionLevel]="'H'"
-        [imageSrc]="aktuelleIcon"
-      ></qrcode>
-    </div>
+}
+
+<app-explosion></app-explosion>
+
+@if (letzterTreffer; as treffer) {
+  <div class="treffer" [class.falsch]="!treffer.antwortKorrekt">
+    {{ treffer.tatsaechlicheScore > 0 && treffer.typ !== 'DOPPELTE_SCORE' ? '+' : '' }}{{ punkteText(treffer.typ, treffer.tatsaechlicheScore) }}
   </div>
-  <div class="row">
-    <div class="col text-center">
-      <div class="fs-3 font-monospace">{{ aktuelleScore }}</div>
-    </div>
-  </div>
-</div>
+}

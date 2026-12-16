@@ -1,0 +1,99 @@
+/* Leeres Feld: aufgemalte Zielscheibe an der Budenwand */
+:host {
+  position: relative;
+  display: block;
+  container-type: size;
+  border-radius: 14px;
+}
+
+:host::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle,
+      var(--wand-dunkel) 0 9cqmin, transparent 9.5cqmin 18cqmin,
+      var(--wand-dunkel) 18.5cqmin 27cqmin, transparent 27.5cqmin 36cqmin,
+      var(--wand-dunkel) 36.5cqmin 45cqmin, transparent 45.5cqmin);
+}
+
+:host(.getroffen) { z-index: 5; }
+
+.ziel {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / 1fr auto 1fr;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  transform-origin: bottom;
+  animation: aufklappen 0.18s ease-out;
+}
+
+@keyframes aufklappen {
+  from { transform: perspective(2000px) rotateX(-80deg); }
+}
+
+/*
+ * Das Wort muss aus der Entfernung lesbar sein: eigenes Band statt direkt am
+ * QR-Muster, und so groß, wie es die Breite erlaubt. Gelb ist hell genug, um
+ * die Ruhezone des QR-Codes nicht zu stören.
+ */
+.titel {
+  grid-column: 1 / -1;
+  display: grid;
+  place-items: center;
+  height: 29cqh;
+  font-weight: 700;
+  font-size: min(23cqh, calc(94cqw / (var(--zeichen) * 0.68)));
+  line-height: 1;
+  white-space: nowrap;
+  background: #ffd766;
+}
+
+qrcode {
+  grid-column: 2;
+  display: block;
+  line-height: 0;
+
+  ::ng-deep canvas {
+    width: min(68cqh, 66cqw) !important;
+    height: min(68cqh, 66cqw) !important;
+  }
+}
+
+.punkte {
+  justify-self: center;
+  font-weight: 800;
+  font-size: min(14cqh, 8cqw);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  text-align: center;
+  color: var(--wand);
+}
+
+.treffer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  font-weight: 900;
+  font-size: min(42cqh, 22cqw);
+  white-space: nowrap;
+  color: #fff;
+  -webkit-text-stroke: 0.22em var(--gruen);
+  paint-order: stroke fill;
+  animation: punkte-knall 0.95s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+
+  &.falsch { -webkit-text-stroke-color: var(--rot); }
+}
+
+@keyframes punkte-knall {
+  from { transform: scale(0.2); opacity: 0; }
+  30% { transform: scale(1); opacity: 1; }
+  80% { transform: scale(1); opacity: 1; }
+  to { transform: scale(1); opacity: 0; }
+}

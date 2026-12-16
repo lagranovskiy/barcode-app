@@ -1,56 +1,48 @@
-<div class="container">
-  <div class="row">
-    <div class="col">
-      <table class="table" *ngIf="detailsAnzeigen">
-        <thead>
-          <tr>
-            <th scope="col">Попадание</th>
-            <th scope="col">Очки</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let treffer of spieltreffer">
-            <td
-              [ngClass]="
-                treffer.antwortKorrekt ? 'table-success' : 'table-danger'
-              "
-            >
-              {{ treffer.titel }}
-            </td>
-            <td
-              [ngClass]="
-                treffer.antwortKorrekt ? 'table-success' : 'table-danger'
-              "
-            >
+@if (detailsAnzeigen) {
+  <h1>
+    {{ sprache.texte.deinErgebnis }}
+    <strong>{{ spieltreffer | zwischensumme }}</strong>
+  </h1>
+  <p class="bilanz">
+    {{ spieltreffer | korrekteAntworten }} {{ sprache.texte.richtig }},
+    {{ spieltreffer | falscheAntworten }} {{ sprache.texte.falsch }}
+  </p>
+  <ng-content></ng-content>
+  @if (spieltreffer.length) {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">{{ sprache.texte.treffer }}</th>
+          <th scope="col">{{ sprache.texte.punkteTitel }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (treffer of spieltreffer; track treffer) {
+          <tr [class.falsch]="!treffer.antwortKorrekt">
+            <td>{{ treffer.titel }}</td>
+            <td>
               {{ treffer.tatsaechlicheScore }}
-              <strong *ngIf="treffer.istDupliziert">(*2)</strong>
+              @if (treffer.istDupliziert) {
+                <strong>(×2)</strong>
+              }
             </td>
           </tr>
-        </tbody>
-      </table>
+        }
+      </tbody>
+    </table>
+  }
+} @else {
+  <div class="anzeigetafel">
+    <div>
+      {{ sprache.texte.deinErgebnis }}
+      <strong>{{ spieltreffer | zwischensumme }}</strong>
+    </div>
+    <div>
+      <strong>{{ spieltreffer | korrekteAntworten }}</strong> {{ sprache.texte.richtig }},
+      <strong>{{ spieltreffer | falscheAntworten }}</strong> {{ sprache.texte.falsch }}
+    </div>
+    <div [class.knapp]="spielzeit < 10">
+      {{ sprache.texte.nochUebrig }} <strong>{{ spielzeit }}</strong> {{ sprache.texte.sekunden }}
     </div>
   </div>
-</div>
-
-<div class="fixed-bottom">
-  <div class="row shadow-lg p-3 mb-1 bg-body rounded">
-    <div class="col text-center fs-2">
-      Твой результат <strong>{{ spieltreffer | zwischensumme }}</strong> очков
-    </div>
-    <div class="col text-center fs-2">
-      <strong class="text-success">{{
-        spieltreffer | korrekteAntworten
-      }}</strong>
-      верно |
-      <strong class="text-danger">{{ spieltreffer | falscheAntworten }}</strong>
-      ошибки
-    </div>
-    <div class="col text-center fs-2">
-      Осталось
-      <strong [ngClass]="spielzeit < 10 ? 'text-danger' : 'text-success'">
-        {{ spielzeit }}
-      </strong>
-      секунд
-    </div>
-  </div>
-</div>
+}

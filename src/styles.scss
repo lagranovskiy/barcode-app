@@ -1,5 +1,98 @@
-/* You can add global styles to this file, and also import other style files */
 @import "~bootstrap/dist/css/bootstrap.css";
 
+:root {
+  --tinte: #12303a;
+  --wand: #0e5a6b;
+  --wand-dunkel: #0a4452;
+  --himmel: #e3f4f6;
+  --rot: #d62f33;
+  --gelb: #ffbe2e;
+  --blau: #14809b;
+  --gruen: #23834b;
+  --kopf: 64px;
+  --bude: var(--rot);
+}
+
 html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+body {
+  margin: 0;
+  font-family: "Rubik Variable", "Helvetica Neue", sans-serif;
+  color: var(--tinte);
+  background: var(--himmel);
+}
+
+h1, h2 {
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 4px solid var(--gelb);
+  outline-offset: 3px;
+}
+
+/* Drückt sich beim Klicken sichtbar ein */
+.knopf {
+  display: inline-block;
+  padding: 0.7rem 1.6rem;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #fff;
+  background: var(--rot);
+  box-shadow: 0 5px 0 #9c1d21;
+
+  &:hover { background: #c4272b; }
+  &:active { transform: translateY(4px); box-shadow: 0 1px 0 #9c1d21; }
+  &:disabled { background: #6c858c; box-shadow: 0 5px 0 #4f666d; transform: none; }
+}
+
+/* Gestreifte Markise mit Bogenkante */
+.markise {
+  flex: none;
+  height: 44px;
+  background: repeating-linear-gradient(90deg, var(--bude) 0 36px, #fff 36px 72px);
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 17px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 17.5px, transparent 18px) bottom / 36px 18px repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 17px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 17.5px, transparent 18px) bottom / 36px 18px repeat-x;
+}
+
+.bude-fruechte { --bude: var(--rot); }
+.bude-sauber { --bude: var(--blau); }
+.bude-aposteln { --bude: #e39a00; }
+
+/* Während des Spiels gehört der ganze Bildschirm den Zielen */
+:root:has(app-spielfeld) {
+  --kopf: 0px;
+
+  app-navigation { display: none; }
+}
+
+/* Spielansicht: füllt genau den Bildschirm, damit alle neun Ziele sichtbar sind */
+.bude {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--kopf));
+  height: calc(100dvh - var(--kopf));
+  background: var(--wand);
+
+  /* Im Spiel zählt jede Zeile Höhe für Wörter und Codes */
+  &:has(> app-spielfeld) > .markise { height: 30px; }
+  > app-spielfeld { flex: 1; min-height: 0; }
+  > app-spielerdaten { margin: auto; width: min(92vw, 30rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

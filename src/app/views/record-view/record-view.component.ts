@@ -1,41 +1,34 @@
-import { FruechteDesGeistesComponent } from './../fruechte-des-geistes/fruechte-des-geistes.component';
-import { Spieler } from './../../model/spieler.class';
+import { SpracheService } from 'src/app/services/sprache/sprache.service';
 import { Spieltyp } from 'src/app/model/spieltyp.enum';
 import { RecordStorageService } from './../../services/record-storage/record-storage.service';
 import { Record } from '../../model/record.class';
-import { Component, OnInit, Input } from '@angular/core';
-import { Router, RoutesRecognized } from '@angular/router';
-import { filter } from 'rxjs';
+import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-record-view',
-  templateUrl: './record-view.component.html',
-  styleUrls: ['./record-view.component.scss'],
+    selector: 'app-record-view',
+    templateUrl: './record-view.component.html',
+    styleUrls: ['./record-view.component.scss'],
+    standalone: false
 })
-export class RecordViewComponent implements OnInit {
-  constructor(private recordStorage: RecordStorageService) {}
+export class RecordViewComponent {
+  readonly spiele: { bude: string; typ: Spieltyp; rekorde: Record[] }[] = [
+    { bude: 'bude-fruechte', typ: Spieltyp.FRUECHTE_DES_GEISTES, rekorde: [] },
+    { bude: 'bude-sauber', typ: Spieltyp.SAUBER_UNSAUBER, rekorde: [] },
+    { bude: 'bude-aposteln', typ: Spieltyp.APOSTELN, rekorde: [] },
+  ];
 
-  ngOnInit(): void {}
-
-  getRecordList(spieltyp: string): Record[] {
-    var spiel = this.getCorrectEnum(spieltyp);
-    var allResults = this.recordStorage.readRecords(spiel);
-    return allResults.slice(0,10);
+  constructor(private recordStorage: RecordStorageService, readonly sprache: SpracheService) {
+    this.ladeRekorde();
   }
 
-  clearStatistics(spieltyp: string) {
-    var spiel = this.getCorrectEnum(spieltyp);
-    return this.recordStorage.clear(spiel);
+  clearStatistics(spieltyp: Spieltyp) {
+    this.recordStorage.clear(spieltyp);
+    this.ladeRekorde();
   }
 
-  getCorrectEnum(spiel: string): Spieltyp {
-    switch (spiel) {
-      case 'FRUECHTE_DES_GEISTES':
-        return Spieltyp.FRUECHTE_DES_GEISTES;
-
-      case 'SAUBER_UNSAUBER':
-        return Spieltyp.SAUBER_UNSAUBER;
+  private ladeRekorde() {
+    for (const spiel of this.spiele) {
+      spiel.rekorde = this.recordStorage.readRecords(spiel.typ).slice(0, 10);
     }
-    return Spieltyp.FRUECHTE_DES_GEISTES;
   }
 }

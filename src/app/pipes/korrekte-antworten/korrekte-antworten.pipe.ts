@@ -2,8 +2,9 @@ import { Spieltreffer } from './../../model/spieltreffer.class';
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'korrekteAntworten',
-  pure: false,
+    name: 'korrekteAntworten',
+    pure: false,
+    standalone: false
 })
 export class KorrekteAntwortenPipe implements PipeTransform {
 
