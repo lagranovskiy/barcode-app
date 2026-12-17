@@ -72,13 +72,13 @@
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Помощь по дому",
+    "titel": "Помочь дома",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Учеба",
+    "titel": "Хорошо учиться",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
@@ -126,7 +126,7 @@
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Христианские фильмы",
+    "titel": "Фильмы",
     "score": 70,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
@@ -187,6 +187,66 @@
   },
   {
     "titel": "Воскресная школа",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Прославить Бога",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Рассказать стих",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Молитва",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Простить обиду",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Попросить прощения",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Сказать правду",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Поделиться",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Слушаться родителей",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Навестить больного",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Выучить золотой стих",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
@@ -362,6 +422,66 @@
   {
     "titel": "Ссора",
     "score": 130,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Сидеть в телефоне",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Сквернословие",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Воровство",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Лень",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Хвастовство",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Жадность",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Грубить родителям",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Списывать в школе",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Азартные игры",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Гороскоп",
+    "score": 100,
     "korrekt": false,
     "typ": "EIGENSCHAFT"
   },

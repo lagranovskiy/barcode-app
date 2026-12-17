@@ -18,7 +18,7 @@ import {
   EventEmitter,
 } from '@angular/core';
 import { Treffertyp } from 'src/app/model/treffertyp.enum';
-import { XORShift } from 'random-seedable';
+import { zufallszahl } from 'src/app/model/zufall';
 
 @Component({
     selector: 'app-qr-frage-anzeige',
@@ -51,9 +51,9 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
   spielLauft: boolean = false;
   codeSichtbar: boolean = false;
 
-  random: XORShift = new XORShift(100000);
-
   private fragenstapel: Fragenstapel = new Fragenstapel([]);
+  /** Bleibt auch nach einem Treffer gesetzt, bis das Feld die nächste Frage zieht */
+  private gezogeneFrage: Spielfrage | undefined;
   private ablaufSubscription: Subscription | undefined;
 
   constructor(
@@ -116,7 +116,7 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
 
   start(fragenstapel: Fragenstapel) {
     this.fragenstapel = fragenstapel;
-    this.random.seed = Math.floor(Math.random() * 100000);
+    this.gezogeneFrage = undefined;
     this.createComplexitySettings();
 
     this.spielLauft = true;
@@ -142,10 +142,7 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
    * Rekursive Method der verwendet wird um die Qr Codes nacheinander anzuzeigen.
    */
   private startQrAnzeige() {
-    var qrCodeAnzeigenZeit = this.random.randRange(
-      this.minShowTime,
-      this.maxShowTime
-    );
+    var qrCodeAnzeigenZeit = zufallszahl(this.minShowTime, this.maxShowTime);
     this.letzterTreffer = undefined;
     this.getNeueZufallsfrage();
 
@@ -162,7 +159,7 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
              * Bei jedem call wollen wir die tatsächliche Punkte reduzieren jedoch nicht um mehr als 5%
              */
             var maxPunktabzug = this.aktuelleFrage?.score / 20;
-            var punktabzug = ~~this.random.randBelow(maxPunktabzug);
+            var punktabzug = Math.floor(Math.random() * maxPunktabzug);
             if (this.aktuelleScore - punktabzug <= 0) {
               this.aktuelleScore = 0;
             } else {
@@ -191,11 +188,12 @@ export class QrFrageAnzeigeComponent implements OnInit, OnDestroy {
   }
 
   private getNeueZufallsfrage() {
-    this.aktuelleFrage = this.fragenstapel.ziehe();
+    this.gezogeneFrage = this.fragenstapel.ziehe(this.gezogeneFrage);
+    this.aktuelleFrage = this.gezogeneFrage;
     if (this.aktuelleFrage == undefined) {
       return;
     }
-    this.aktuelleCode = '' + ~~this.random.randRange(1000000, 9999999);
+    this.aktuelleCode = '' + zufallszahl(1000000, 9999999);
     this.aktuelleScore = this.aktuelleFrage.score;
     this.aktuelleIcon = this.updateIcon();
   }

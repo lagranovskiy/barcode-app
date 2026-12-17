@@ -28,7 +28,17 @@ a {
   @media (max-width: 480px) { span { display: none; } }
 }
 
-.rekorde:hover { text-decoration: underline; text-underline-offset: 5px; }
+.rekorde:hover, .einstellungen:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+.einstellungen {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+
+  svg { width: 26px; }
+
+  @media (max-width: 700px) { span { display: none; } }
+}
 
 .sprachen {
   display: flex;

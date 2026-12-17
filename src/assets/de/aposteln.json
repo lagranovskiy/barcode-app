@@ -18,7 +18,7 @@
     "typ": "EIGENSCHAFT"
   },
   {
-    "titel": "Johann Zebedäus",
+    "titel": "Johannes Zebedäus",
     "score": 50,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
@@ -115,6 +115,12 @@
   },
   {
     "titel": "Paulus",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Matthias",
     "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"

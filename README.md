@@ -20,6 +20,10 @@ Run `ng build` to build the project. The build artifacts will be stored in the `
 
 To serve the build locally run `npm start` and open `http://localhost:8080/`.
 
+## Auf einen Webspace hochladen
+
+`npm run paket` baut `dist/barcode-app.zip` (braucht das Programm `zip`). Den Inhalt entpackt hochladen, in das Hauptverzeichnis oder einen beliebigen Unterordner. Server-Regeln sind nicht nötig.
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).

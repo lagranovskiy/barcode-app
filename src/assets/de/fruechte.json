@@ -120,6 +120,30 @@
     "typ": "EIGENSCHAFT"
   },
   {
+    "titel": "Neid",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Zwietracht",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Spaltungen",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Ausschweifung",
+    "score": 100,
+    "korrekt": false,
+    "typ": "EIGENSCHAFT"
+  },
+  {
     "titel": "Randale",
     "score": 100,
     "korrekt": false,
@@ -134,12 +158,6 @@
   {
     "titel": "Barmherzigkeit",
     "score": 100,
-    "korrekt": true,
-    "typ": "EIGENSCHAFT"
-  },
-  {
-    "titel": "Gehorsamkeit",
-    "score": 120,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },
@@ -194,6 +212,30 @@
   {
     "titel": "Güte",
     "score": 50,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Freundlichkeit",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Freundlichkeit",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Treue",
+    "score": 100,
+    "korrekt": true,
+    "typ": "EIGENSCHAFT"
+  },
+  {
+    "titel": "Geduld",
+    "score": 100,
     "korrekt": true,
     "typ": "EIGENSCHAFT"
   },

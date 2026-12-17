@@ -1,0 +1,29 @@
+<main>
+  <h1>{{ sprache.texte.einstellungen }}</h1>
+  <section>
+    <label for="verlaengerung">{{ sprache.texte.maxVerlaengerung }}</label>
+    <output for="verlaengerung">{{ sprache.texte.verlaengerungen[stufe] }}</output>
+
+    <input
+      id="verlaengerung"
+      type="range"
+      min="0"
+      step="1"
+      [max]="stufen.length - 1"
+      [value]="stufe"
+      [attr.aria-valuetext]="sprache.texte.verlaengerungen[stufe]"
+      aria-describedby="verlaengerung-hilfe"
+      (input)="waehle($any($event.target).value)"
+    />
+    <div class="skala" aria-hidden="true">
+      @for (minuten of stufen; track minuten; let i = $index) {
+        <span [class.gewaehlt]="i === stufe">{{ i === stufen.length - 1 ? '∞' : minuten }}</span>
+      }
+    </div>
+
+    <p id="verlaengerung-hilfe">
+      {{ unbegrenzt ? sprache.texte.verlaengerungUnbegrenztHilfe : sprache.texte.verlaengerungHilfe }}
+    </p>
+    <p>{{ sprache.texte.einstellungenGeltung }}</p>
+  </section>
+</main>
